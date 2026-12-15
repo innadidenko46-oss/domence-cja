@@ -1,54 +1,69 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader.tsx';
 import { SITE, CTA, RESPONSE_LINE, telHref } from '../config/site.ts';
-import { Phone, Mail, MapPin, CheckCircle2, ClipboardList, ArrowRight, Building2 } from 'lucide-react';
+import { Phone, Mail, MapPin, CheckCircle2, ClipboardList, ArrowRight, Building2, Copy, Check } from 'lucide-react';
 
 const HOW_WE_WORK = [
-  'Za darmo sprawdzamy dom przed wyceną',
-  'Zakres, cenę i termin potwierdzamy na piśmie przed rozpoczęciem prac',
-  'Po montażu uczymy domowników obsługi i bezpłatnie konfigurujemy system',
+  'Odezwiemy się telefonicznie albo tylko e-mailem, zgodnie z\u00A0Twoim wyborem',
+  'Za darmo sprawdzamy dom na miejscu przed przygotowaniem wyceny',
+  'Zakres, cenę i\u00A0termin potwierdzamy na piśmie przed rozpoczęciem prac',
+  'Po montażu uczymy domowników obsługi i\u00A0bezpłatnie konfigurujemy system',
 ];
 
-const cardClass = 'flex items-start gap-4 p-5 rounded-[2px] border bg-white border-gray-200';
-const iconClass = 'w-10 h-10 rounded-[2px] bg-petrol-50 text-petrol-700 flex items-center justify-center shrink-0';
+const cardClass = 'flex items-start gap-4 p-5 rounded-md border bg-white border-black/15';
+const iconClass = 'w-10 h-10 rounded-md bg-graphite-950 text-lime-400 flex items-center justify-center shrink-0';
 
 export const ContactPage: React.FC = () => {
   const { legal } = SITE;
   const legalLines = [legal.companyName, legal.address, legal.nip && `NIP ${legal.nip}`, legal.regon && `REGON ${legal.regon}`, legal.krs && `KRS ${legal.krs}`].filter(Boolean);
+  const [copiedEmail, setCopiedEmail] = useState<boolean | null>(null);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+      setCopiedEmail(true);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
 
   return (
-    <div className="bg-gray-50 text-gray-900">
+    <div className="bg-[#F7F6F2] text-graphite-950">
       <PageHeader
         badge="Kontakt"
-        title="Porozmawiaj z inżynierem o swoim domu"
-        description={`Budujesz dom, remontujesz albo masz już gotowe mieszkanie w Warszawie i okolicach? Odpowiadamy ${RESPONSE_LINE}.`}
-        image="photo-1600566753190-17f0baa2a6c3"
+        title={'Porozmawiaj z\u00A0inżynierem o\u00A0swoim domu'}
+        description={`Budujesz dom, remontujesz albo masz już gotowe mieszkanie w\u00A0Warszawie i\u00A0okolicach? Wybierz krótki formularz zapytania albo napisz bezpośrednio e-mailem. Odpowiadamy ${RESPONSE_LINE}.`}
+        image="/images/foto/dom-zmierzch"
+        imageAlt={'Nowoczesny dom o\u00A0zmierzchu z\u00A0ciepłym światłem w\u00A0oknach i\u00A0przy wejściu'}
       />
 
-      <section className="pt-14 pb-20 lg:pt-20 lg:pb-24 bg-gray-100">
+      <section className="pt-14 pb-20 lg:pt-20 lg:pb-24 bg-[#F7F6F2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* The fastest way: the enquiry */}
+          {/* Path 1: Guided enquiry form */}
           <div className="lg:col-span-7">
-            <div className="p-7 sm:p-10 rounded-[2px] border shadow-xl bg-white border-gray-200">
-              <ClipboardList className="w-8 h-8 text-petrol-700" aria-hidden="true" />
-              <h2 className="mt-4 font-display text-2xl sm:text-3xl font-bold text-gray-900">Najszybciej: krótkie zapytanie</h2>
-              <p className="mt-3 text-base leading-relaxed text-gray-600">
-                Trzy kroki, około 2 minut: co Cię interesuje, jaki to dom i jak się z Tobą skontaktować. Możesz wybrać tylko e-mail, wtedy nie zadzwonimy.
+            <div className="p-7 sm:p-10 rounded-md border shadow-xl bg-white border-black/15">
+              <span className={iconClass}>
+                <ClipboardList className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <p className="mt-4 text-sm font-semibold text-amber-800">Ścieżka 1 — formularz zapytania</p>
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-graphite-950">Najszybciej: krótkie zapytanie</h2>
+              <p className="mt-3 text-base leading-relaxed text-gray-700">
+                Trzy krótkie kroki, około 2 minut: co Cię interesuje, jaki to dom i{'\u00A0'}jak się z{'\u00A0'}Tobą skontaktować. Możesz wybrać kontakt wyłącznie e-mailem — wtedy nie zadzwonimy.
               </p>
               <Link
                 to="/zapytanie"
-                className="btn-engineering-primary mt-7 w-full sm:w-auto focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2"
+                className="btn-engineering-primary mt-7 w-full sm:w-auto focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
               >
                 <span>{CTA.label}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </Link>
 
-              <h3 className="mt-10 text-base font-bold text-gray-900">Jak działamy</h3>
+              <h3 className="mt-10 text-base font-bold text-graphite-950">Co dzieje się po kontakcie</h3>
               <ul className="mt-3 space-y-2.5">
                 {HOW_WE_WORK.map((t) => (
-                  <li key={t} className="flex items-start gap-2.5 text-base text-gray-700">
-                    <CheckCircle2 className="w-5 h-5 text-petrol-700 shrink-0 mt-0.5" aria-hidden="true" />
+                  <li key={t} className="flex items-start gap-2.5 text-base text-gray-800">
+                    <CheckCircle2 className="w-5 h-5 text-graphite-950 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{t}</span>
                   </li>
                 ))}
@@ -56,42 +71,62 @@ export const ContactPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Direct contact */}
-          <div className="lg:col-span-5 space-y-3">
-            <h2 className="font-display text-xl font-bold text-gray-900 mb-4">Kontakt bezpośredni</h2>
+          {/* Path 2: Direct e-mail & engineer/region details */}
+          <div className="lg:col-span-5 space-y-3.5">
+            <div>
+              <p className="text-sm font-semibold text-amber-800">Ścieżka 2 — kontakt bezpośredni</p>
+              <h2 className="mt-1 font-display text-xl font-bold text-graphite-950">Napisz bezpośrednio e-mailem</h2>
+            </div>
+
             {SITE.phone && (
-              <a href={telHref(SITE.phone)} className={`${cardClass} hover:border-petrol-700 focus-visible:ring-2 focus-visible:ring-petrol-600`}>
+              <a href={telHref(SITE.phone)} className={`${cardClass} hover:border-graphite-950 focus-visible:ring-2 focus-visible:ring-graphite-950`}>
                 <span className={iconClass}>
                   <Phone className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <span>
                   <span className="block text-sm text-gray-600">Telefon</span>
-                  <span className="block text-base font-bold text-gray-900">{SITE.phone}</span>
-                  <span className="block text-base text-gray-600 mt-0.5">{SITE.hours}</span>
+                  <span className="block text-base font-bold text-graphite-950">{SITE.phone}</span>
+                  <span className="block text-base text-gray-700 mt-0.5">{SITE.hours}</span>
                 </span>
               </a>
             )}
 
-            <a href={`mailto:${SITE.email}`} className={`${cardClass} hover:border-petrol-700 focus-visible:ring-2 focus-visible:ring-petrol-600`}>
-              <span className={iconClass}>
-                <Mail className="w-5 h-5" aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block text-sm text-gray-600">E-mail</span>
-                <span className="block text-base font-bold text-gray-900 break-all">{SITE.email}</span>
-                <span className="block text-base text-gray-600 mt-0.5">Odpowiadamy {RESPONSE_LINE}</span>
-              </span>
-            </a>
-
-            <div className={cardClass}>
-              <span className={iconClass}>
-                <MapPin className="w-5 h-5" aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block text-sm text-gray-600">Gdzie działamy</span>
-                <span className="block text-base font-bold text-gray-900">{SITE.region}</span>
-                <span className="block text-base text-gray-600 mt-0.5">Przyjeżdżamy na miejsce i bezpłatnie sprawdzamy dom.</span>
-              </span>
+            <div className="p-5 rounded-md border bg-white border-black/15">
+              <div className="flex items-start gap-4">
+                <span className={iconClass}>
+                  <Mail className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-sm text-gray-600">E-mail bezpośredni</span>
+                  <a
+                    href={`mailto:${SITE.email}`}
+                    className="block text-base font-bold text-graphite-950 underline underline-offset-4 hover:text-amber-800 break-all focus-visible:ring-2 focus-visible:ring-graphite-950"
+                  >
+                    {SITE.email}
+                  </a>
+                  <span className="block text-sm text-gray-700 mt-1">Odpowiadamy {RESPONSE_LINE}.</span>
+                </div>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="btn-secondary text-sm focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
+                >
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  <span>Napisz wiadomość</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="btn-secondary text-sm cursor-pointer focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
+                >
+                  {copiedEmail ? <Check className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
+                  <span>{copiedEmail ? 'Skopiowano adres' : 'Kopiuj adres'}</span>
+                </button>
+              </div>
+              <p role="status" className="mt-2 text-sm text-gray-700 empty:mt-0">
+                {copiedEmail === true ? `Adres ${SITE.email} skopiowany.` : copiedEmail === false ? `Skopiuj ręcznie: ${SITE.email}.` : ''}
+              </p>
             </div>
 
             {SITE.engineer.name && (
@@ -101,11 +136,22 @@ export const ContactPage: React.FC = () => {
                 </span>
                 <span>
                   <span className="block text-sm text-gray-600">{SITE.engineer.role}</span>
-                  <span className="block text-base font-bold text-gray-900">{SITE.engineer.name}</span>
-                  <span className="block text-base text-gray-600 mt-0.5">Twój kontakt od pierwszej rozmowy do nauki obsługi.</span>
+                  <span className="block text-base font-bold text-graphite-950">{SITE.engineer.name}</span>
+                  <span className="block text-sm text-gray-700 mt-0.5">Twój jeden kontakt od pierwszej rozmowy do nauki obsługi.</span>
                 </span>
               </div>
             )}
+
+            <div className={cardClass}>
+              <span className={iconClass}>
+                <MapPin className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-sm text-gray-600">Obszar działania</span>
+                <span className="block text-base font-bold text-graphite-950">{SITE.region}</span>
+                <span className="block text-sm text-gray-700 mt-0.5">Przyjeżdżamy na miejsce i{'\u00A0'}bezpłatnie sprawdzamy dom.</span>
+              </span>
+            </div>
 
             {legalLines.length > 0 && (
               <div className={cardClass}>

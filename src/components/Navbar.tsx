@@ -7,7 +7,7 @@ import { CTA } from '../config/site.ts';
 // All sections on one level: no dropdowns or hidden submenus
 export const NAV_LINKS = [
   { label: 'Inteligentny dom', path: '/systemy' },
-  { label: 'Kamery i wideodomofon', path: '/teletechnika' },
+  { label: 'Kamery i\u00A0wideodomofon', path: '/teletechnika' },
   { label: 'Scenariusze', path: '/scenariusze' },
   { label: 'Jak zacząć', path: '/jak-zaczac' },
   { label: 'FAQ', path: '/faq' },
@@ -23,6 +23,10 @@ export const Navbar: React.FC = () => {
   // Focus goes back to the toggle only when the visitor closed the menu; after picking a
   // page it moves to the new content instead (see AppShell)
   const restoreFocus = useRef(false);
+
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+  const isHome = normalizedPath === '/';
+  const isEnquiry = normalizedPath === '/zapytanie';
 
   const closeMenu = () => {
     restoreFocus.current = true;
@@ -87,28 +91,33 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 h-[68px] flex items-center border-b border-gray-200 transition-shadow duration-200 ${
-          isScrolled ? 'bg-gray-50/95 backdrop-blur-md shadow-sm' : 'bg-gray-50/90 backdrop-blur-sm'
+        className={`fixed top-0 inset-x-0 z-50 h-[68px] flex items-center border-b transition-colors duration-200 ${
+          isScrolled
+            ? 'bg-graphite-950/96 border-white/15 backdrop-blur-md shadow-lg'
+            : 'bg-graphite-950/94 border-white/10 backdrop-blur-sm'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-6 flex items-center justify-between gap-3 w-full">
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-10 flex items-center justify-between gap-3 w-full">
           <Link
             to="/"
-            className="flex items-center shrink-0 focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2"
+            aria-current={isHome ? 'page' : undefined}
+            className="flex items-center shrink-0 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
             aria-label="DOMENCE, strona główna"
           >
             {/* brand.md: the tagline only on large formats; in the header it is too small to read */}
-            <Logo size="sm" variant="dark" showSubtitle={false} />
+            <Logo size="sm" variant="light" showSubtitle={false} />
           </Link>
 
-          <nav aria-label="Główne menu" className="hidden xl:flex items-center gap-1 text-sm font-medium text-gray-700">
+          <nav aria-label="Główne menu" className="hidden xl:flex items-center gap-1 text-sm font-medium text-warm-200">
             {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
                 className={({ isActive }) =>
-                  `px-3 py-3 rounded-[2px] whitespace-nowrap transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-petrol-600 ${
-                    isActive ? 'text-amber-800 bg-amber-500/10 font-semibold' : 'hover:text-gray-900 hover:bg-gray-100'
+                  `relative px-3 py-3 rounded-[4px] whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 ${
+                    isActive
+                      ? 'text-lime-400 bg-white/[0.09] font-semibold after:content-[""] after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:bg-lime-400 after:rounded-full'
+                      : 'hover:text-warm-50 hover:bg-white/[0.06]'
                   }`
                 }
               >
@@ -118,20 +127,21 @@ export const Navbar: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <Link
-              to="/zapytanie"
-              aria-current={location.pathname === '/zapytanie' ? 'page' : undefined}
-              className="hidden sm:inline-flex min-h-11 px-4 py-2 rounded-[2px] bg-petrol-700 hover:bg-petrol-800 text-white font-semibold text-sm items-center gap-1.5 whitespace-nowrap shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2"
-            >
-              <ClipboardList className="w-4 h-4" aria-hidden="true" />
-              <span>{CTA.short}</span>
-            </Link>
+            {!isEnquiry && (
+              <Link
+                to="/zapytanie"
+                className="hidden sm:inline-flex min-h-11 px-4 py-2 rounded-[6px] bg-graphite-900 hover:bg-graphite-800 border border-white/25 hover:border-lime-400/80 text-warm-50 font-semibold text-sm items-center gap-1.5 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
+              >
+                <ClipboardList className="w-4 h-4 text-lime-400" aria-hidden="true" />
+                <span>{CTA.short}</span>
+              </Link>
+            )}
 
             <button
               ref={toggleRef}
               type="button"
               onClick={() => (mobileMenuOpen ? closeMenu() : setMobileMenuOpen(true))}
-              className="xl:hidden w-11 h-11 flex items-center justify-center rounded-[2px] border bg-white border-gray-300 text-gray-900 focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2"
+              className="xl:hidden w-11 h-11 flex items-center justify-center rounded-[6px] border bg-graphite-900 border-white/25 text-warm-50 hover:border-lime-400/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
               aria-label={mobileMenuOpen ? 'Zamknij menu' : 'Otwórz menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls={mobileMenuOpen ? 'mobile-menu' : undefined}
@@ -144,15 +154,11 @@ export const Navbar: React.FC = () => {
 
       {mobileMenuOpen && (
         <>
-          <div
-            onClick={closeMenu}
-            aria-hidden="true"
-            className="fixed inset-0 top-[68px] z-[45] bg-petrol-950/40 xl:hidden animate-fade-in"
-          />
+          <div onClick={closeMenu} aria-hidden="true" className="fixed inset-0 top-[68px] z-[45] xl:hidden animate-fade-in bg-black/65" />
           <div
             ref={drawerRef}
             id="mobile-menu"
-            className="fixed inset-x-0 top-[68px] z-50 border-b p-5 xl:hidden shadow-lg max-h-[calc(100dvh-68px)] overflow-y-auto bg-gray-50 border-gray-200 text-gray-900 animate-fade-up"
+            className="fixed inset-x-0 top-[68px] z-50 border-b p-5 xl:hidden shadow-lg max-h-[calc(100dvh-68px)] overflow-y-auto animate-fade-up bg-graphite-950 border-white/15 text-warm-50"
           >
             <nav aria-label="Menu mobilne" className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
@@ -161,26 +167,30 @@ export const Navbar: React.FC = () => {
                   to={link.path}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `text-base font-medium min-h-11 py-3 px-3 rounded-[2px] flex items-center justify-between transition-colors focus-visible:ring-2 focus-visible:ring-petrol-600 ${
-                      isActive ? 'bg-amber-500/15 text-petrol-700 font-semibold' : 'text-gray-800 hover:bg-gray-100'
+                    `text-base font-medium min-h-11 py-3 px-3 rounded-[6px] flex items-center justify-between transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 ${
+                      isActive
+                        ? 'bg-graphite-900 text-lime-400 font-semibold border-l-4 border-lime-400'
+                        : 'text-warm-50 hover:bg-graphite-900'
                     }`
                   }
                 >
                   <span>{link.label}</span>
-                  <ArrowRight className="w-4 h-4 text-gray-500" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-warm-300" aria-hidden="true" />
                 </NavLink>
               ))}
             </nav>
-            <div className="pt-4 mt-3 border-t border-gray-200">
-              <Link
-                to="/zapytanie"
-                onClick={() => setMobileMenuOpen(false)}
-                className="btn-engineering-primary w-full focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2"
-              >
-                {CTA.label}
-              </Link>
-              <p className="mt-2 text-center text-sm text-gray-600">{CTA.note}</p>
-            </div>
+            {!isEnquiry && (
+              <div className="pt-4 mt-3 border-t border-white/15">
+                <Link
+                  to="/zapytanie"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="btn-lime w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
+                >
+                  {CTA.label}
+                </Link>
+                <p className="mt-2 text-center text-sm text-warm-300">{CTA.note}</p>
+              </div>
+            )}
           </div>
         </>
       )}

@@ -9,7 +9,7 @@ export interface Landing {
   badge: string;
   title: string;
   description: string;
-  /** Unsplash photo id (wide screens only) */
+  /** Local illustrative photo path (wide screens only) */
   image: string;
   /** Query that opens the enquiry with answers already chosen, e.g. 'chce=dom&etap=gotowy' */
   query: string;
@@ -29,7 +29,7 @@ export const LANDINGS: Record<string, Landing> = {
     badge: "Inteligentny dom w Warszawie",
     title: "Inteligentny dom w Warszawie i okolicach",
     description: "Światło, rolety, ogrzewanie i ochrona przed zalaniem, które działają same, z włączników i z telefonu, także bez internetu. Do nowego domu i do gotowego mieszkania bez kucia ścian.",
-    image: 'photo-1600607687939-ce8a6c25118c',
+    image: '/images/foto/salon-wieczor',
     benefitsTitle: "Co dom robi za Ciebie",
     intro: "Nie musisz znać się na technice. Mówisz, co ma się dziać w domu, a my dobieramy urządzenia i montujemy je tak, żeby działały razem.",
     benefits: [
@@ -62,7 +62,7 @@ export const LANDINGS: Record<string, Landing> = {
     badge: "Wideodomofon i kamery w Warszawie",
     title: "Wideodomofon i kamery w Warszawie i okolicach",
     description: "Widzisz, kto stoi przy furtce, i rozmawiasz z nim z telefonu. Kamery pokazują kolorowy obraz także w nocy, a nagrania zostają na dysku w domu.",
-    image: 'photo-1600585154526-990dced4db0d',
+    image: '/images/foto/wideodomofon-furtka',
     benefitsTitle: "Co dostajesz",
     intro: "Dobieramy kamery i wideodomofon do Twojego domu: ile ich potrzeba, gdzie je zamontować i jak poprowadzić kable.",
     benefits: [
@@ -97,7 +97,7 @@ export const LANDINGS: Record<string, Landing> = {
     badge: "Ochrona przed zalaniem",
     title: "Ochrona przed zalaniem: czujnik sam zakręca wodę",
     description: "Gdy czujnik wykryje wodę, zawór od razu ją zakręca, nawet gdy nikogo nie ma w domu. Dostajesz powiadomienie w telefonie.",
-    image: 'photo-1584622650111-993a426fbf0a',
+    image: '/images/foto/lazienka-woda',
     benefitsTitle: "Jak to działa",
     intro: "Zalanie zwykle zaczyna się po cichu: wąż od pralki, zmywarka, kocioł. Czujnik na podłodze wyczuwa wodę wcześniej, niż ją zauważysz.",
     benefits: [
@@ -130,7 +130,7 @@ export const LANDINGS: Record<string, Landing> = {
     badge: "Mieszkanie bez kucia",
     title: "Inteligentne mieszkanie bez kucia ścian",
     description: "Masz gotowe wnętrze i nie chcesz remontu? Małe moduły chowamy za zwykłymi włącznikami, a ściany, płytki i gładzie zostają całe.",
-    image: 'photo-1584622781564-1d987f7333c1',
+    image: '/images/foto/salon-wieczor',
     benefitsTitle: "Co da się zrobić bez kucia",
     intro: "Większość rzeczy montujemy w miejscach, które już są: w puszkach za włącznikami, przy grzejnikach i w skrzynce z bezpiecznikami.",
     benefits: [

@@ -79,7 +79,7 @@ const business = () => {
     url: `${SITE_URL}/`,
     // Square and crawlable: Google needs at least 112×112 px for a logo
     logo: `${SITE_URL}/brand/apple-touch-icon.png`,
-    image: `${SITE_URL}/images/og-domence.jpg`,
+    image: `${SITE_URL}/images/og-domence-wieczor.jpg`,
     description:
       'Montaż inteligentnego domu, kamer i wideodomofonów w Warszawie i okolicach: światło, rolety, ogrzewanie, ochrona przed zalaniem, wejście i brama.',
     areaServed: { '@type': 'City', name: 'Warszawa' },
@@ -114,28 +114,42 @@ const website = () => ({
   publisher: { '@id': `${SITE_URL}/#firma` },
 });
 
-const head = ({ path, title, description, noindex = false }) =>
-  [
+const HOME_OG = {
+  title: 'Dom działa po Twojemu. | domence.pl',
+  description: 'Montaż automatyki domowej, kamer i wideodomofonów w Warszawie i okolicach.',
+};
+
+const OG_IMAGE_URL = `${SITE_URL}/images/og-domence-wieczor.jpg`;
+const OG_IMAGE_ALT = 'Wieczorny przekrój domu z logo domence.pl';
+
+const head = ({ path, title, description, noindex = false }) => {
+  const ogTitle = path === '/' ? HOME_OG.title : fullTitle(title);
+  const ogDescription = path === '/' ? HOME_OG.description : description;
+  return [
     `<title>${esc(fullTitle(title))}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${pageUrl(path)}" />`,
     '<meta property="og:type" content="website" />',
     '<meta property="og:locale" content="pl_PL" />',
     `<meta property="og:site_name" content="${esc(site.name)}" />`,
-    `<meta property="og:title" content="${esc(fullTitle(title))}" />`,
-    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:title" content="${esc(ogTitle)}" />`,
+    `<meta property="og:description" content="${esc(ogDescription)}" />`,
     noindex ? '' : `<meta property="og:url" content="${pageUrl(path)}" />`,
-    `<meta property="og:image" content="${SITE_URL}/images/og-domence.jpg" />`,
+    `<meta property="og:image" content="${OG_IMAGE_URL}" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    '<meta property="og:image:alt" content="Telefon z obrazem z kamery przy furtce w wieczornym korytarzu domu" />',
+    `<meta property="og:image:alt" content="${esc(OG_IMAGE_ALT)}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${esc(ogTitle)}" />`,
+    `<meta name="twitter:description" content="${esc(ogDescription)}" />`,
+    `<meta name="twitter:image" content="${OG_IMAGE_URL}" />`,
     ...fontPreloads,
     ...modulePreloads(path),
     noindex ? '' : path === '/' ? jsonLd(website()) + jsonLd(business()) : jsonLd(breadcrumbs(path, title)),
   ]
     .filter(Boolean)
     .join('\n    ');
+};
 
 // Function replacements: a "$&" or "$'" in page copy must stay text, not a pattern
 const page = (meta, body) =>

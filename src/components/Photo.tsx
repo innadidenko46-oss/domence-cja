@@ -1,24 +1,26 @@
 import React from 'react';
 
-// Photos of rooms and devices (CLAUDE.md: never presented as our projects): Unsplash ids,
-// or our own illustrative photos in public/images/foto/ given as '/images/foto/<name>',
-// each saved at 640 and 1280 px wide (<name>-640.jpg, <name>-1280.jpg).
-// One helper so every photo gets sizes for phones and wide screens.
-export const unsplash = (id: string, width: number) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=75`;
+// Illustrative architectural photos served locally from our own server (never presented as client projects):
+// public/images/foto/<name> (640 & 1280 jpg) and public/images/dom-przekroj-<scene> (800 & 1376 webp).
+// One helper so every photo gets responsive sizes for phones and wide screens.
+const LOCAL_JPG_WIDTHS = [640, 1280];
+const LOCAL_CUTAWAY_WIDTHS = [800, 1376];
 
-const LOCAL_WIDTHS = [640, 1280];
-const isLocal = (id: string) => id.startsWith('/');
-const photoUrl = (id: string, width: number) => (isLocal(id) ? `${id}-${width}.jpg` : unsplash(id, width));
+const isCutaway = (id: string) => id.startsWith('/images/dom-przekroj-');
+
+const photoUrl = (id: string, width: number) => {
+  if (isCutaway(id)) return `${id}-${width}.webp`;
+  return `${id}-${width}.jpg`;
+};
 
 const TRANSPARENT = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 interface PhotoProps {
-  /** Unsplash id, e.g. 'photo-1600585154526-990dced4db0d', or a local '/images/foto/<name>' */
+  /** Local image base path: '/images/foto/<name>' or '/images/dom-przekroj-<scene>' */
   id: string;
   alt: string;
   className?: string;
-  /** Widths offered to the browser */
+  /** Widths offered to the browser (overridden automatically for local responsive pairs) */
   widths?: number[];
   /** How wide the photo shows, e.g. '(min-width: 768px) 50vw, 100vw' */
   sizes?: string;
@@ -32,21 +34,21 @@ export const Photo: React.FC<PhotoProps> = ({
   id,
   alt,
   className,
-  widths: requested = [480, 800, 1200],
   sizes = '(min-width: 1024px) 50vw, 100vw',
   eager = false,
   desktopOnly = false,
 }) => {
-  const widths = isLocal(id) ? LOCAL_WIDTHS : requested;
+  const widths = isCutaway(id) ? LOCAL_CUTAWAY_WIDTHS : LOCAL_JPG_WIDTHS;
   const srcSet = widths.map((w) => `${photoUrl(id, w)} ${w}w`).join(', ');
   const img = (
     <img
-      src={desktopOnly ? TRANSPARENT : photoUrl(id, widths[Math.min(1, widths.length - 1)])}
+      src={desktopOnly ? TRANSPARENT : photoUrl(id, widths[widths.length - 1])}
       srcSet={desktopOnly ? undefined : srcSet}
       sizes={desktopOnly ? undefined : sizes}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
+      referrerPolicy="no-referrer"
       className={className}
     />
   );

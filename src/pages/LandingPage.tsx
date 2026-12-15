@@ -15,33 +15,33 @@ export const LandingPage: React.FC<{ slug: string }> = ({ slug }) => {
   const enquiry = `/zapytanie?${page.query}`;
 
   return (
-    <div className="bg-gray-50 text-gray-900">
+    <div className="bg-[#F7F6F2] text-graphite-950">
       <PageHeader badge={page.badge} title={page.title} description={page.description} image={page.image}>
         <Link
           to={enquiry}
-          className="btn-engineering-primary mt-7 focus-visible:ring-2 focus-visible:ring-petrol-600 focus-visible:ring-offset-2"
+          className="btn-engineering-primary mt-7 focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
         >
           <span>{CTA.label}</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
         </Link>
         {/* Search visitors see the first screen only: what's free, and that we work in their area */}
-        <p className="mt-3 text-base text-gray-600">{CTA.note}. Odezwiemy się telefonicznie albo tylko e-mailem.</p>
-        <TrustList className="mt-6 pt-5 border-t border-gray-200 max-w-xl" />
+        <p className="mt-3 text-base text-gray-700">{CTA.note}. Odezwiemy się telefonicznie albo tylko e-mailem.</p>
+        <TrustList className="mt-6 pt-5 border-t border-black/10 max-w-xl" />
       </PageHeader>
 
       {/* What it does for you, in plain words */}
-      <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-gray-100 border-b border-gray-200">
+      <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2] border-b border-black/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">{page.benefitsTitle}</h2>
-            <p className="mt-4 text-base leading-relaxed text-gray-600 max-w-prose">{page.intro}</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">{page.benefitsTitle}</h2>
+            <p className="mt-4 text-base leading-relaxed text-gray-700 max-w-prose">{page.intro}</p>
           </div>
           <Reveal className="lg:col-span-8">
             <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               {page.benefits.map(([term, desc]) => (
-                <div key={term} className="border-t-2 border-petrol-700 pt-4">
-                  <dt className="font-display text-lg font-bold text-gray-900">{term}</dt>
-                  <dd className="mt-2 text-base leading-relaxed text-gray-600">{desc}</dd>
+                <div key={term} className="border-t-2 border-graphite-950 pt-4">
+                  <dt className="font-display text-lg font-bold text-graphite-950">{term}</dt>
+                  <dd className="mt-2 text-base leading-relaxed text-gray-700">{desc}</dd>
                 </div>
               ))}
             </dl>
@@ -54,41 +54,40 @@ export const LandingPage: React.FC<{ slug: string }> = ({ slug }) => {
       <ProcessSection />
 
       {/* Short answers to what people ask before they write */}
-      <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-gray-100 border-t border-gray-200">
+      <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2] border-t border-black/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">Krótkie odpowiedzi</h2>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">Krótkie odpowiedzi</h2>
             <Link
               to="/faq"
-              className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-petrol-700 hover:text-amber-800 transition-colors focus-visible:ring-2 focus-visible:ring-petrol-600"
+              className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-graphite-950 underline underline-offset-4 hover:text-amber-800 transition-colors focus-visible:ring-2 focus-visible:ring-graphite-950"
             >
-              <span>Wszystkie pytania i odpowiedzi</span>
+              <span>Wszystkie pytania i{'\u00A0'}odpowiedzi</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
-          <dl className="lg:col-span-8 divide-y divide-gray-300 border-y border-gray-300">
+          <dl className="lg:col-span-8 divide-y divide-black/15 border-y border-black/15">
             {page.faq.map(([q, a]) => (
               <div key={q} className="py-6">
-                <dt className="font-display text-lg font-bold text-gray-900">{q}</dt>
-                <dd className="mt-2 text-base leading-relaxed text-gray-600 max-w-prose">{a}</dd>
+                <dt className="font-display text-lg font-bold text-graphite-950">{q}</dt>
+                <dd className="mt-2 text-base leading-relaxed text-gray-700 max-w-prose">{a}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-
-      <section className="py-14 lg:py-16 bg-petrol-900 text-white">
+      <section className="py-14 lg:py-16 bg-graphite-950 text-warm-50 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold">Opowiedz o swoim domu</h2>
-            <p className="mt-2 text-base text-gray-200 max-w-xl">
-              Kilka pytań i kontakt. Odezwiemy się telefonicznie albo tylko e-mailem, jak wolisz.
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-warm-50">Opowiedz o{'\u00A0'}swoim domu</h2>
+            <p className="mt-2 text-base text-warm-200 max-w-xl">
+              Kilka pytań i{'\u00A0'}kontakt. Odezwiemy się telefonicznie albo tylko e-mailem, jak wolisz.
             </p>
           </div>
           <Link
             to={enquiry}
-            className="btn-accent self-start md:self-auto focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-petrol-900"
+            className="btn-lime self-start md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
           >
             {CTA.label}
           </Link>
@@ -96,15 +95,15 @@ export const LandingPage: React.FC<{ slug: string }> = ({ slug }) => {
       </section>
 
       {/* Related pages */}
-      <nav aria-label="Zobacz też" className="bg-white">
+      <nav aria-label="Zobacz też" className="bg-white border-t border-black/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-          <h2 className="font-display text-base font-bold text-gray-900 shrink-0">Zobacz też</h2>
+          <h2 className="font-display text-base font-bold text-graphite-950 shrink-0">Zobacz też</h2>
           <ul className="flex flex-wrap gap-x-8 gap-y-2">
             {page.related.map((to) => (
               <li key={to}>
                 <Link
                   to={to}
-                  className="inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-petrol-700 hover:text-amber-800 transition-colors focus-visible:ring-2 focus-visible:ring-petrol-600"
+                  className="inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-graphite-950 underline underline-offset-4 hover:text-amber-800 transition-colors focus-visible:ring-2 focus-visible:ring-graphite-950"
                 >
                   <span>{PAGE_LABELS[to]}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

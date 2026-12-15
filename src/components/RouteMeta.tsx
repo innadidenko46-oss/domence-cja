@@ -41,12 +41,17 @@ export const RouteMeta = () => {
       el.setAttribute('content', content);
     };
 
+    const ogTitle = path === '/' ? 'Dom działa po Twojemu. | domence.pl' : fullTitle(title);
+    const ogDescription = path === '/' ? 'Montaż automatyki domowej, kamer i\u00A0wideodomofonów w\u00A0Warszawie i\u00A0okolicach.' : description;
+
     document.title = fullTitle(title);
     if (first.current) first.current = false;
     else setAnnouncement(fullTitle(title));
     setMeta('name', 'description', description);
-    setMeta('property', 'og:title', fullTitle(title));
-    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:title', ogTitle);
+    setMeta('property', 'og:description', ogDescription);
+    setMeta('name', 'twitter:title', ogTitle);
+    setMeta('name', 'twitter:description', ogDescription);
 
     let canonical = head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     let robots = head.querySelector<HTMLMetaElement>('meta[name="robots"]');

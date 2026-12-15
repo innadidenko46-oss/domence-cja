@@ -1,7 +1,7 @@
 import { LifeScenario, TeletechnicService, FaqItem, Capability, CameraProduct } from '../types.ts';
 
 // Copy rules (CLAUDE.md): plain words, no model numbers or protocols, only what the company
-// installs. Photos are Unsplash ids (src/components/Photo.tsx), never shown as our projects.
+// Photos are local illustrative images served from public/images/ (src/components/Photo.tsx), never shown as our projects.
 
 /** Light, blinds, heating, sensors and control: /systemy */
 export const CAPABILITIES: Capability[] = [
@@ -10,7 +10,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'Światło nastrojowe i ściemnianie',
     badge: 'Światło',
     description:
-      'Każdą lampę możesz przyciemnić tak, jak lubisz, a światło zmienia barwę w ciągu dnia: rano jest jaśniejsze, wieczorem cieplejsze.',
+      'Lampy ze źródłami przystosowanymi do ściemniania możesz płynnie przyciemniać, a\u00A0barwę światła dopasowywać do pory dnia. Przy sprawdzaniu domu oceniamy, które obecne lampy da się ściemniać bez wymiany.',
     inSwitchboard: 'Moduły montujemy w rozdzielnicy i łączymy kablem. To najpewniejsze rozwiązanie do nowego domu.',
     behindSwitches: 'Małe moduły chowamy za zwykłymi włącznikami. Działa z lampami, które już masz, bez kucia ścian.',
     example: 'Rano światło powoli się rozjaśnia. W nocy przy podłodze zapala się delikatne, ciepłe światło, które nie rozbudza.',
@@ -209,7 +209,7 @@ export const TELETECHNIC_SERVICES: TeletechnicService[] = [
     description:
       'Do kamer i wideodomofonu prowadzimy kable, a moduły automatyki łączymy z Twoją domową siecią. Rejestrator i sprzęt stoją w jednej uporządkowanej szafce. Internet zostaje u Twojego operatora.',
     humanExplanation:
-      'Kamery i moduły mają pewne połączenie, więc obraz się nie zacina, a światło reaguje od razu. Każdy kabel jest opisany, więc łatwo coś później dołożyć.',
+      'Kamery łączymy kablem bezpośrednio z\u00A0rejestratorem zamiast przez domowe Wi-Fi, dzięki czemu połączenie jest stabilne, a\u00A0moduły reagują od razu. Każdy kabel jest opisany, więc łatwo coś później dołożyć.',
     equipment: [
       'Szafka na sprzęt z wentylacją, w której każdy kabel jest opisany',
       'Osobny kabel do każdej kamery i panelu przy furtce',
@@ -236,7 +236,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'SlidersHorizontal', label: 'Rolety', detail: 'Opuszczają się' },
       { icon: 'Thermometer', label: 'Ogrzewanie', detail: 'Tryb oszczędny' },
     ],
-    image: 'photo-1600607687939-ce8a6c25118c',
+    image: '/images/foto/ekran-w-domu',
     icon: 'LogOut',
   },
   {
@@ -259,7 +259,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'ShieldCheck', label: 'Zawór', detail: 'Zakręca wodę od razu' },
       { icon: 'Phone', label: 'Telefon', detail: 'Pokazuje, gdzie jest wyciek' },
     ],
-    image: 'photo-1584622650111-993a426fbf0a',
+    image: '/images/foto/lazienka-woda',
     icon: 'Droplets',
   },
   {
@@ -277,7 +277,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'SlidersHorizontal', label: 'Rolety', detail: 'Podnoszą się stopniowo' },
       { icon: 'Flame', label: 'Łazienka', detail: 'Ciepło, zanim wstaniesz' },
     ],
-    image: 'photo-1507652313519-d4e9174996dd',
+    image: '/images/dom-przekroj-poranek',
     icon: 'Sun',
   },
   {
@@ -294,7 +294,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'KeyRound', label: 'Otwarcie', detail: 'Jedno dotknięcie otwiera furtkę' },
       { icon: 'HardDrive', label: 'Nagranie', detail: 'Zostaje w domu, bez abonamentu' },
     ],
-    image: 'photo-1600566753190-17f0baa2a6c3',
+    image: '/images/foto/wideodomofon-furtka',
     icon: 'Video',
   },
   {
@@ -315,7 +315,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'SlidersHorizontal', label: 'Rolety', detail: 'Zasłaniają okna do końca' },
       { icon: 'Sun', label: 'Światło', detail: 'Zostaje tylko przy podłodze' },
     ],
-    image: 'photo-1513694203232-719a280e022f',
+    image: '/images/dom-przekroj-film',
     icon: 'Tv',
   },
   {
@@ -332,7 +332,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'Moon', label: 'Światło przy podłodze', detail: 'Słabe i ciepłe, nie razi' },
       { icon: 'Thermometer', label: 'Sypialnia', detail: 'Ogrzewanie obniżone na noc' },
     ],
-    image: 'photo-1617104678098-de229db51175',
+    image: '/images/foto/sypialnia-noc',
     icon: 'Moon',
   },
   {
@@ -349,7 +349,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'SlidersHorizontal', label: 'Rolety', detail: 'Zamykają się' },
       { icon: 'Lightbulb', label: 'Blaty', detail: 'Delikatne podświetlenie' },
     ],
-    image: 'photo-1584622781564-1d987f7333c1',
+    image: '/images/foto/salon-wieczor',
     icon: 'Sparkles',
   },
   {
@@ -372,7 +372,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'Droplets', label: 'Woda', detail: 'Zakręcona na czas wyjazdu' },
       { icon: 'Video', label: 'Kamery', detail: 'Powiadomią, gdy ktoś podejdzie' },
     ],
-    image: 'photo-1600585154340-be6161a56a0c',
+    image: '/images/foto/dom-zmierzch',
     icon: 'Plane',
   },
 ];
@@ -438,7 +438,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     onHome: true,
     question: 'Jesteście nową firmą. Co, jeśli kiedyś Was zabraknie?',
     simpleAnswer:
-      'Dom działa dalej jak zwykle: włączniki na ścianach działają zawsze, a moduły w rozdzielnicy mają czytelny opis, więc inny elektryk szybko zobaczy, co jest czym.',
+      'Dom działa dalej jak zwykle: włączniki na ścianach działają normalnie, gdy w\u00A0domu jest prąd, a\u00A0moduły w\u00A0rozdzielnicy mają czytelny opis, więc inny elektryk szybko zobaczy, co jest czym.',
     technicalDetails:
       'Montujemy urządzenia popularnych producentów, np. Shelly i Hikvision, dostępne w polskich sklepach. Zna je wielu instalatorów, więc rozbudowę albo wymianę modułu może zrobić także inna firma.',
   },
@@ -524,30 +524,30 @@ export const EVERYDAY_SCENARIOS = [
     title: 'Wietrzenie bez strat ciepła',
     subtitle: 'Czujnik okna i głowica na grzejniku',
     humanNote: 'Otwierasz okno w sypialni, a grzejnik sam się zakręca. Zamykasz okno i ciepło wraca. Nie grzejesz ulicy.',
-    image: 'photo-1617104678098-de229db51175',
+    image: '/images/foto/sypialnia-noc',
   },
   {
     id: 'leak',
     icon: 'Droplets',
-    title: 'Ochrona przed zalaniem i gazem',
-    subtitle: 'Czujniki zalania i gazu, zawór na wodzie',
-    humanNote: 'Pęknięty wężyk pralki nie zaleje parkietu ani sąsiada, także gdy jesteś w pracy albo na wakacjach. Gdy czujnik wyczuje gaz, zawór może sam go zakręcić.',
-    image: 'photo-1600566752355-35792bedcfea',
+    title: 'Ochrona przed zalaniem i\u00A0gazem',
+    subtitle: 'Czujniki zalania i\u00A0gazu, zawór na wodzie',
+    humanNote: 'Pęknięty wężyk pralki nie zaleje parkietu ani sąsiada, także gdy jesteś w\u00A0pracy albo na wakacjach. Gdy czujnik wyczuje gaz, zawór może sam go zakręcić.',
+    image: '/images/foto/lazienka-woda',
   },
   {
     id: 'solar',
     icon: 'Zap',
-    title: 'Prąd ze słońca zostaje w domu',
-    subtitle: 'Licznik prądu i panele na dachu',
-    humanNote: 'Gdy panele dają więcej prądu, niż zużywasz, dom sam grzeje nim wodę w bojlerze. Mniej prądu oddajesz do sieci.',
-    image: 'photo-1509391366360-2e959784a276',
+    title: 'Prąd ze słońca zostaje w\u00A0domu',
+    subtitle: 'Licznik prądu i\u00A0panele na dachu',
+    humanNote: 'Gdy panele dają więcej prądu, niż zużywasz, dom sam grzeje nim wodę w\u00A0bojlerze. Mniej prądu oddajesz do sieci.',
+    image: '/images/foto/dach-fotowoltaika',
   },
   {
     id: 'gate',
     icon: 'Car',
     title: 'Brama otwiera się przed Twoim autem',
-    subtitle: 'Kamera przy bramie, brama i światło na podjeździe',
-    humanNote: 'Nie szukasz pilota po ciemku. Kamera przy bramie rozpoznaje tablicę Twojego auta, brama sama się otwiera, a na podjeździe zapala się światło.',
-    image: 'photo-1600566753190-17f0baa2a6c3',
+    subtitle: 'Kamera przy bramie, brama i\u00A0światło na podjeździe',
+    humanNote: 'Nie szukasz pilota po ciemku. Kamera przy bramie rozpoznaje tablicę Twojego auta, brama sama się otwiera, a\u00A0na podjeździe zapala się światło.',
+    image: '/images/foto/brama-podjazd',
   },
 ];

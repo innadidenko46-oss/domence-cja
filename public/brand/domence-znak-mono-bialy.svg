@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DOMENCE">
-<title>DOMENCE</title>
-<mask id="gap" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1000" height="200"><rect x="-50" y="-50" width="1000" height="200" fill="#fff"/><circle cx="46.11" cy="17.89" r="7.68" fill="#000"/></mask>
-<path fill-rule="evenodd" fill="#FFFFFF" mask="url(#gap)" d="M7 32A25 25 0 1 0 57 32A25 25 0 1 0 7 32ZM17.1 32A14.9 14.9 0 1 1 46.9 32A14.9 14.9 0 1 1 17.1 32Z"/>
-<circle cx="46.11" cy="17.89" r="5.66" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="domence.pl">
+<title>domence.pl</title>
+<mask id="gap" maskUnits="userSpaceOnUse" x="-50" y="-50" width="1000" height="200"><rect x="-50" y="-50" width="1000" height="200" fill="#fff"/><circle cx="41.15" cy="19.35" r="8.97" fill="#000"/></mask>
+<path fill-rule="nonzero" fill="#F7F1E7" mask="url(#gap)" d="M10.5 34A21.5 21.5 0 1 1 53.5 34A21.5 21.5 0 1 1 10.5 34ZM18.96 34A13.04 13.04 0 1 0 45.04 34A13.04 13.04 0 1 0 18.96 34Z"/>
+<circle cx="41.15" cy="19.35" r="6.6" fill="#F7F1E7"/>
 </svg>

@@ -7,11 +7,11 @@ import { formProviderName, hasFormBackend } from '../lib/leads.ts';
 const UPDATED = '21 października 2026';
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mt-10 font-display text-xl sm:text-2xl font-bold text-gray-900">{children}</h2>
+  <h2 className="mt-10 font-display text-xl sm:text-2xl font-bold text-graphite-950">{children}</h2>
 );
 
 const mailLink = (
-  <a href={`mailto:${SITE.email}`} className="font-semibold text-petrol-700 underline underline-offset-2">
+  <a href={`mailto:${SITE.email}`} className="font-semibold text-graphite-950 underline underline-offset-2 hover:text-amber-800">
     {SITE.email}
   </a>
 );
@@ -26,7 +26,7 @@ export const PrivacyPage: React.FC = () => {
   const controllerDetails = [legal.address, legal.nip && `NIP ${legal.nip}`, legal.regon && `REGON ${legal.regon}`, legal.krs && `KRS ${legal.krs}`].filter(Boolean);
 
   return (
-    <div className="bg-gray-50 text-gray-900">
+    <div className="bg-[#F7F6F2] text-graphite-950">
       <PageHeader
         compact
         badge="Polityka prywatności"
@@ -35,13 +35,13 @@ export const PrivacyPage: React.FC = () => {
       />
 
       <article className="py-12 lg:py-16 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-base leading-relaxed text-gray-700 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1.5">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-base leading-relaxed text-gray-800 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1.5">
           <p className="!mt-0 text-sm text-gray-600">Ostatnia zmiana: {UPDATED}</p>
 
           <H2>1. Kto odpowiada za Twoje dane</H2>
           <p>
             Administratorem Twoich danych osobowych i usługodawcą w rozumieniu ustawy o świadczeniu usług drogą elektroniczną jest{' '}
-            <strong className="text-gray-900">{controller}</strong>
+            <strong className="text-graphite-950">{controller}</strong>
             {controllerDetails.length > 0 && <>, {controllerDetails.join(', ')}</>}. W sprawach danych osobowych napisz na {mailLink}.
           </p>
 
@@ -136,9 +136,8 @@ export const PrivacyPage: React.FC = () => {
               : ' Nie prowadzimy statystyk odwiedzin.'}
           </p>
           <p>
-            Czcionki ładujemy z naszego serwera. Część zdjęć wnętrz ładuje się z serwerów serwisu Unsplash (images.unsplash.com). Unsplash otrzymuje wtedy adres IP Twojej
-            przeglądarki i adres naszej strony i przetwarza je jako odrębny administrator, na własnych zasadach. Korzystamy z tego na podstawie naszego prawnie uzasadnionego interesu,
-            czyli szybkiego wyświetlania zdjęć (art. 6 ust. 1 lit. f RODO). Zdjęcia mają charakter poglądowy: nie przedstawiają domów naszych klientów.
+            Czcionki i{'\u00A0'}zdjęcia ładujemy z{'\u00A0'}naszego serwera, bez zewnętrznych serwisów zdjęciowych. Zdjęcia mają charakter poglądowy: nie przedstawiają domów naszych
+            klientów.
           </p>
 
           <H2>8. Kamery, które montujemy</H2>

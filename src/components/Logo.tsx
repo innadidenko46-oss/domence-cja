@@ -9,8 +9,8 @@ interface LogoProps {
   showSubtitle?: boolean;
 }
 
-// Wordmark height in px; the width follows the drawing's proportions.
-const HEIGHTS = { sm: 26, md: 30, lg: 38 };
+// Wordmark height in px (includes ascender of "d" and descender of "p"); width follows geometry.
+const HEIGHTS = { sm: 32, md: 38, lg: 46 };
 
 const SUBTITLE_CLASSES = {
   sm: 'text-[11px]',
@@ -35,25 +35,25 @@ export const Logo: React.FC<LogoProps> = ({
     <div className={`inline-flex flex-col items-start gap-1.5 select-none ${className}`}>
       <svg
         role="img"
-        aria-label="DOMENCE"
+        aria-label="domence.pl"
         viewBox={`${x} ${y} ${w} ${h}`}
         height={height}
         width={Math.round((height * w) / h)}
         className="block shrink-0"
       >
-        {/* Gap cut into the O around the status light */}
-        <mask id={maskId} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h}>
-          <rect x={x} y={y} width={w} height={h} fill="#fff" />
+        {/* Gap cut into the "o" around the amber status light */}
+        <mask id={maskId} maskUnits="userSpaceOnUse" x={x - 10} y={y - 10} width={w + 20} height={h + 20}>
+          <rect x={x - 10} y={y - 10} width={w + 20} height={h + 20} fill="#fff" />
           <circle cx={light.cx} cy={light.cy} r={light.gap} fill="#000" />
         </mask>
-        <path fillRule="evenodd" fill={isLight ? COLORS.white : COLORS.petrol} mask={`url(#${maskId})`} d={WORDMARK.d} />
+        <path fillRule="nonzero" fill={isLight ? COLORS.white : COLORS.ink} mask={`url(#${maskId})`} d={WORDMARK.d} />
         <circle cx={light.cx} cy={light.cy} r={light.r} fill={COLORS.amber} />
       </svg>
 
       {showSubtitle && (
         <span
           className={`font-sans font-semibold leading-none whitespace-nowrap ${
-            isLight ? 'text-amber-300' : 'text-petrol-700'
+            isLight ? 'text-warm-300' : 'text-graphite-800'
           } ${SUBTITLE_CLASSES[size]}`}
         >
           {TAGLINE}

@@ -5,18 +5,29 @@ import { CheckCircle2, FileText, Home, MapPin } from 'lucide-react';
 // button on the home page and on the search landing pages.
 const TRUST = [
   { icon: Home, text: 'Bezpłatne sprawdzenie domu' },
-  { icon: FileText, text: 'Plan i cena na piśmie' },
+  { icon: FileText, text: 'Plan i\u00A0cena na piśmie' },
   { icon: CheckCircle2, text: 'Bez abonamentu' },
-  { icon: MapPin, text: 'Warszawa i okolice' },
+  { icon: MapPin, text: 'Warszawa i\u00A0okolice' },
 ];
 
-export const TrustList: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <ul role="list" className={`grid grid-cols-2 gap-x-4 gap-y-3 text-base text-gray-700 ${className}`}>
-    {TRUST.map(({ icon: Icon, text }) => (
-      <li key={text} className="flex items-center gap-2">
-        <Icon className="w-4 h-4 text-petrol-700 shrink-0" aria-hidden="true" />
-        <span>{text}</span>
-      </li>
-    ))}
-  </ul>
-);
+export const TrustList: React.FC<{ className?: string; variant?: 'default' | 'graphite' }> = ({
+  className = '',
+  variant = 'default',
+}) => {
+  const isWide = variant === 'graphite';
+  return (
+    <ul
+      role="list"
+      className={`grid grid-cols-1 sm:grid-cols-2 ${
+        isWide ? 'lg:grid-cols-4 gap-x-6 gap-y-3 text-sm sm:text-base font-medium' : 'gap-x-4 gap-y-3 text-base'
+      } text-graphite-950 ${className}`}
+    >
+      {TRUST.map(({ icon: Icon, text }) => (
+        <li key={text} className="flex items-center gap-2.5">
+          <Icon className="w-4 h-4 shrink-0 text-graphite-950" aria-hidden="true" />
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+};

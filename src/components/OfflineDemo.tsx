@@ -16,11 +16,11 @@ export const OfflineDemo: React.FC = () => {
   const [online, setOnline] = useState(true);
 
   return (
-    <div className="rounded-[2px] bg-petrol-900 text-white p-6 sm:p-8 shadow-xl">
+    <div className="rounded-[6px] bg-graphite-950 border border-graphite-900 text-warm-50 p-6 sm:p-8 shadow-xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="font-display text-lg font-bold">Internet w domu</div>
-          <p className="text-base text-gray-200 mt-0.5">Sprawdź, co się stanie, gdy zniknie.</p>
+          <div className="font-display text-lg font-bold text-warm-50">Internet w domu</div>
+          <p className="text-base text-warm-200 mt-0.5">Sprawdź, co się stanie, gdy zniknie.</p>
         </div>
         <button
           type="button"
@@ -28,12 +28,16 @@ export const OfflineDemo: React.FC = () => {
           aria-checked={online}
           aria-label="Internet w domu"
           onClick={() => setOnline((v) => !v)}
-          className="inline-flex items-center gap-3 min-h-11 px-3 rounded-[2px] border border-white/20 hover:bg-white/5 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="inline-flex items-center gap-3 min-h-11 px-3 rounded-[4px] bg-graphite-900 border border-white/15 hover:border-lime-400/60 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
         >
-          <span className={`relative w-11 h-6 rounded-full transition-colors ${online ? 'bg-amber-400' : 'bg-white/25'}`}>
-            <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform duration-200 ${online ? 'translate-x-5' : ''}`} />
+          <span className={`relative w-11 h-6 rounded-full transition-colors ${online ? 'bg-lime-400' : 'bg-white/25'}`}>
+            <span
+              className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full shadow transition-transform duration-200 ${
+                online ? 'translate-x-5 bg-graphite-950' : 'bg-warm-50'
+              }`}
+            />
           </span>
-          <span className="text-sm font-semibold min-w-20 text-left">{online ? 'Włączony' : 'Wyłączony'}</span>
+          <span className="text-sm font-semibold min-w-20 text-left text-warm-50">{online ? 'Włączony' : 'Wyłączony'}</span>
         </button>
       </div>
 
@@ -41,10 +45,10 @@ export const OfflineDemo: React.FC = () => {
         {ROWS.map(({ icon: Icon, label, local }) => {
           const works = local || online;
           return (
-            <li key={label} className={`flex items-center gap-3 py-3 transition-opacity duration-300 ${works ? 'opacity-100' : 'opacity-80'}`}>
-              <Icon className="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true" />
-              <span className="flex-1 text-base">{label}</span>
-              <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${works ? 'text-amber-300' : 'text-gray-200'}`}>
+            <li key={label} className={`flex items-center gap-3 py-3 transition-opacity duration-300 ${works ? 'opacity-100' : 'opacity-75'}`}>
+              <Icon className={`w-5 h-5 shrink-0 ${works ? 'text-lime-400' : 'text-warm-300'}`} aria-hidden="true" />
+              <span className="flex-1 text-base text-warm-50">{label}</span>
+              <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${works ? 'text-lime-400' : 'text-warm-300'}`}>
                 {works ? <Check className="w-4 h-4" aria-hidden="true" /> : <Clock className="w-4 h-4" aria-hidden="true" />}
                 {works ? 'Działa' : 'Wróci z internetem'}
               </span>
@@ -53,7 +57,7 @@ export const OfflineDemo: React.FC = () => {
         })}
       </ul>
 
-      <p className="mt-5 text-base text-gray-200" aria-live="polite">
+      <p className="mt-5 text-base text-warm-200" aria-live="polite">
         {online ? 'Kliknij przełącznik i wyłącz internet.' : 'Dom działa dalej. Bez internetu tracisz tylko podgląd i sterowanie z daleka.'}
       </p>
     </div>

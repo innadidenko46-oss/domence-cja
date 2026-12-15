@@ -4,16 +4,16 @@ import { PageHeader } from '../components/PageHeader.tsx';
 import { CapabilitiesShowcase } from '../components/CapabilitiesShowcase.tsx';
 import { DayRhythmSection } from '../components/DayRhythmSection.tsx';
 import { ChecklistSection } from '../components/ChecklistSection.tsx';
-import { CheckCircle2, ArrowRight, WifiOff } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ArrowDown, WifiOff } from 'lucide-react';
 import { CTA } from '../config/site.ts';
 import { DeviceArt } from '../components/DeviceArt.tsx';
 
 const OPTIONS = [
   {
-    label: 'Dom w budowie albo nowa rozdzielnica',
-    title: 'Moduły w rozdzielnicy',
-    text: 'Gdy budujesz dom od zera, moduły montujemy w rozdzielnicy. Łączą się kablem i mierzą zużycie prądu.',
-    points: ['Pewne połączenie po kablu', 'Moduły same się wyłączają przy przegrzaniu i przeciążeniu'],
+    label: 'Dom w\u00A0budowie albo nowa rozdzielnica',
+    title: 'Moduły w\u00A0rozdzielnicy',
+    text: 'Gdy budujesz dom od zera, moduły montujemy w\u00A0rozdzielnicy. Łączą się kablem i\u00A0mierzą zużycie prądu.',
+    points: ['Pewne połączenie po kablu', 'Moduły same się wyłączają przy przegrzaniu i\u00A0przeciążeniu'],
     query: 'chce=dom&etap=budowa',
     art: 'switchboard' as const,
     more: null,
@@ -21,8 +21,8 @@ const OPTIONS = [
   {
     label: 'Gotowe mieszkanie, bez kucia',
     title: 'Małe moduły za włącznikami',
-    text: 'Masz już pomalowane ściany. Małe moduły chowamy w puszkach za włącznikami, a czujniki działają na baterie.',
-    points: ['Montaż bez kucia, z odsysaniem pyłu', 'Zwykłe włączniki działają jak dawniej'],
+    text: 'Masz już pomalowane ściany. Małe moduły chowamy w\u00A0puszkach za włącznikami, a\u00A0czujniki działają na baterie.',
+    points: ['Montaż bez kucia, z\u00A0odsysaniem pyłu', 'Zwykłe włączniki działają jak dawniej'],
     query: 'chce=dom&etap=gotowy',
     art: 'switch' as const,
     more: { to: '/automatyka-bez-kucia', label: 'Mieszkanie bez kucia: co da się zrobić' },
@@ -30,34 +30,52 @@ const OPTIONS = [
 ];
 
 export const SystemsPage: React.FC = () => (
-  <div className="bg-gray-50 text-gray-900">
+  <div className="bg-[#F7F6F2] text-graphite-950">
     <PageHeader
       badge="Inteligentny dom"
-      title="Światło, rolety i ogrzewanie z włączników i telefonu"
-      description="Automatyka domowa bez żargonu: co pasuje do nowego domu, a co do gotowego mieszkania. Bez kucia, jeśli nie trzeba."
-      image="photo-1600607687939-ce8a6c25118c"
-    />
+      title={'Światło, rolety i\u00A0ogrzewanie z\u00A0włączników i\u00A0telefonu'}
+      description={'Automatyka domowa bez żargonu: co pasuje do nowego domu, a\u00A0co do gotowego mieszkania. Bez kucia, jeśli nie trzeba.'}
+      image="/images/foto/salon-wieczor"
+      imageAlt={'Salon wieczorem z\u00A0ciepłym światłem, żaluzjami i\u00A0włącznikiem na kamiennej ścianie'}
+    >
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href="#co-potrafi-dom"
+          className="btn-secondary focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
+        >
+          <span>Co potrafi Twój dom</span>
+          <ArrowDown className="w-4 h-4" aria-hidden="true" />
+        </a>
+        <Link
+          to="/zapytanie?chce=dom"
+          className="btn-engineering-primary focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
+        >
+          <span>{CTA.short}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </PageHeader>
 
     {/* The first decision: modules in the switchboard or behind switches */}
-    <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-gray-100">
+    <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 max-w-3xl">Nowy dom czy gotowe mieszkanie?</h2>
-        <p className="mt-2 text-base leading-relaxed max-w-prose text-gray-600">Od tego zależy, jak montujemy. W obu przypadkach działa tak samo dobrze.</p>
+        <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-graphite-950 max-w-3xl">Nowy dom czy gotowe mieszkanie?</h2>
+        <p className="mt-2 text-base leading-relaxed max-w-prose text-gray-700">Od tego zależy, jak montujemy. W{'\u00A0'}obu przypadkach działa tak samo dobrze.</p>
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl">
           {OPTIONS.map((opt) => (
-            <div key={opt.title} className="p-6 rounded-[2px] border flex flex-col justify-between bg-white border-gray-200">
+            <div key={opt.title} className="p-6 rounded-md border flex flex-col justify-between bg-white border-black/15">
               <div>
-                <div className="-mx-6 -mt-6 mb-6 h-40 bg-petrol-50 border-b border-petrol-100 flex items-center justify-center">
+                <div className="-mx-6 -mt-6 mb-6 h-40 bg-[#F7F6F2] border-b border-black/10 flex items-center justify-center rounded-t-md">
                   <DeviceArt kind={opt.art} className="h-32 w-auto" />
                 </div>
                 <p className="text-sm font-semibold text-amber-800">{opt.label}</p>
-                <h3 className="mt-1 font-display text-xl font-bold text-gray-900">{opt.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-gray-600">{opt.text}</p>
+                <h3 className="mt-1 font-display text-xl font-bold text-graphite-950">{opt.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-gray-700">{opt.text}</p>
                 <ul className="mt-4 space-y-2">
                   {opt.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-base text-gray-700">
-                      <CheckCircle2 className="w-4 h-4 text-petrol-700 shrink-0 mt-1" aria-hidden="true" />
+                    <li key={p} className="flex items-start gap-2 text-base text-gray-800">
+                      <CheckCircle2 className="w-4 h-4 text-graphite-950 shrink-0 mt-1" aria-hidden="true" />
                       <span>{p}</span>
                     </li>
                   ))}
@@ -65,7 +83,7 @@ export const SystemsPage: React.FC = () => (
                 {opt.more && (
                   <Link
                     to={opt.more.to}
-                    className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-petrol-700 underline underline-offset-4 hover:text-amber-800 focus-visible:ring-2 focus-visible:ring-petrol-600"
+                    className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-graphite-950 underline underline-offset-4 hover:text-amber-800 focus-visible:ring-2 focus-visible:ring-graphite-950"
                   >
                     {opt.more.label}
                   </Link>
@@ -73,21 +91,24 @@ export const SystemsPage: React.FC = () => (
               </div>
               <Link
                 to={`/zapytanie?${opt.query}`}
-                className="mt-6 inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-petrol-700 hover:text-amber-800 focus-visible:ring-2 focus-visible:ring-petrol-600"
+                className="mt-6 btn-engineering-primary self-start focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
               >
                 <span>{CTA.short}</span>
+                <span className="sr-only"> — {opt.title}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 max-w-5xl p-6 rounded-[2px] border-l-4 border-l-petrol-700 border border-gray-200 bg-white flex items-start gap-4">
-          <WifiOff className="w-6 h-6 text-petrol-700 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="mt-10 max-w-5xl p-6 rounded-md border border-black/15 bg-white flex items-start gap-4">
+          <span className="w-10 h-10 rounded-md bg-graphite-950 text-lime-400 flex items-center justify-center shrink-0 mt-0.5">
+            <WifiOff className="w-5 h-5" aria-hidden="true" />
+          </span>
           <div>
-            <h3 className="font-display text-base font-bold text-gray-900">Dlaczego dom działa też bez internetu?</h3>
+            <h3 className="font-display text-base font-bold text-graphite-950">Dlaczego dom działa też bez internetu?</h3>
             <p className="text-base mt-1 leading-relaxed text-gray-700">
-              Wiele gadżetów potrzebuje stałego łącza z serwerami producenta: gdy padnie internet, nie zapalą światła. U nas sterowanie działa w domowej sieci, więc światło i ogrzewanie słuchają Cię dalej.
+              Wiele gadżetów potrzebuje stałego łącza z{'\u00A0'}serwerami producenta: gdy padnie internet, nie zapalą światła. U{'\u00A0'}nas sterowanie działa w{'\u00A0'}domowej sieci, więc światło, rolety i{'\u00A0'}ogrzewanie słuchają Cię dalej. Internet jest potrzebny tylko do podglądu i{'\u00A0'}powiadomień poza domem.
             </p>
           </div>
         </div>
@@ -99,23 +120,23 @@ export const SystemsPage: React.FC = () => (
     <ChecklistSection />
 
     {/* The page ends on the enquiry; cameras are the second, quieter way on */}
-    <section className="py-14 lg:py-16 bg-petrol-900 text-white">
+    <section className="py-14 lg:py-16 bg-graphite-950 text-warm-50 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold">Opowiedz o swoim domu</h2>
-          <p className="mt-2 text-base text-gray-200 max-w-xl leading-relaxed">
-            W nowym domu i w gotowym mieszkaniu inżynier podpowie, od czego zacząć. Kamery i wideodomofon dodasz w tym samym zapytaniu.
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-warm-50">Opowiedz o{'\u00A0'}swoim domu</h2>
+          <p className="mt-2 text-base text-warm-200 max-w-xl leading-relaxed">
+            W{'\u00A0'}nowym domu i{'\u00A0'}w{'\u00A0'}gotowym mieszkaniu inżynier podpowie, od czego zacząć. Kamery i{'\u00A0'}wideodomofon dodasz w{'\u00A0'}tym samym zapytaniu.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
             to="/zapytanie?chce=dom"
-            className="btn-accent focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-petrol-900"
+            className="btn-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
           >
             {CTA.label}
           </Link>
-          <Link to="/teletechnika" className="btn-on-dark focus-visible:ring-2 focus-visible:ring-amber-400">
-            <span>Kamery i wideodomofon</span>
+          <Link to="/teletechnika" className="btn-on-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400">
+            <span>Kamery i{'\u00A0'}wideodomofon</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>

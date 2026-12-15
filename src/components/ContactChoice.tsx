@@ -16,15 +16,15 @@ export const ContactChoice: React.FC<{
   idPrefix: string;
 }> = ({ value, onChange, idPrefix }) => (
   <fieldset>
-    <legend className="block text-sm font-semibold mb-2 text-gray-800">Wolisz telefon czy e-mail?</legend>
-    <div className="grid grid-cols-2 gap-2">
+    <legend className="block text-sm font-semibold mb-2 text-graphite-950">Wolisz telefon czy e-mail?</legend>
+    <div className="grid grid-cols-2 gap-2.5">
       {OPTIONS.map(({ value: v, label, icon: Icon }) => {
         const checked = value === v;
         return (
           <label
             key={v}
-            className={`flex items-center gap-2.5 min-h-11 px-3 py-2 rounded-[2px] border cursor-pointer text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-petrol-600 has-[:focus-visible]:ring-offset-2 ${
-              checked ? 'border-petrol-700 bg-petrol-50 text-gray-900 font-semibold' : 'border-gray-300 bg-gray-50 text-gray-700 hover:border-gray-400'
+            className={`flex items-center gap-2.5 min-h-11 px-3.5 py-2.5 cursor-pointer text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-graphite-950 has-[:focus-visible]:ring-offset-2 ${
+              checked ? 'choice-card-active text-graphite-950 font-semibold' : 'choice-card text-gray-700'
             }`}
           >
             <input
@@ -34,17 +34,17 @@ export const ContactChoice: React.FC<{
               value={v}
               checked={checked}
               onChange={() => onChange(v)}
-              className="accent-petrol-700 w-4 h-4 shrink-0"
+              className="accent-graphite-950 w-4 h-4 shrink-0"
             />
-            <Icon className="w-4 h-4 text-petrol-700 shrink-0" aria-hidden="true" />
+            <Icon className="w-4 h-4 text-graphite-950 shrink-0" aria-hidden="true" />
             <span>{label}</span>
           </label>
         );
       })}
     </div>
     {/* Always in the page, so screen readers announce the text when it appears */}
-    <p className="mt-2 text-sm text-gray-600 empty:mt-0" aria-live="polite">
-      {value === 'email' ? 'Nie zadzwonimy. Pytania i\u00A0propozycję wyślemy na e-mail.' : ''}
+    <p className="mt-2 text-sm text-gray-700 empty:mt-0" aria-live="polite">
+      {value === 'email' ? 'Nie zadzwonimy. Pytania i\u00A0propozycję wyślemy wyłącznie na e-mail.' : ''}
     </p>
   </fieldset>
 );

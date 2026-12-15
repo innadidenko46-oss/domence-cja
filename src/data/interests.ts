@@ -11,19 +11,19 @@ export const INTEREST_OPTIONS: {
   path: string;
   /** Link text to that page: says where it goes, not just "więcej" */
   more: string;
-  /** Photo for the home page card: Unsplash id or '/images/foto/<name>' */
+  /** Photo for the home page card: local '/images/foto/<name>' */
   image: string;
   imageAlt: string;
 }[] = [
   {
     value: 'dom',
     title: 'Inteligentny dom',
-    sub: 'Światło, rolety, ogrzewanie i ochrona przed zalaniem.',
+    sub: 'Światło, rolety, ogrzewanie i\u00A0ochrona przed zalaniem.',
     icon: Home,
     path: '/systemy',
-    more: 'Więcej o inteligentnym domu',
-    image: 'photo-1584622781564-1d987f7333c1',
-    imageAlt: 'Salon z roletami na oknach i kominkiem',
+    more: 'Więcej o\u00A0inteligentnym domu',
+    image: '/images/foto/salon-wieczor',
+    imageAlt: 'Salon wieczorem z\u00A0ciepłym światłem, opuszczonymi żaluzjami i\u00A0włącznikiem na kamiennej ścianie',
   },
   {
     value: 'kamery',

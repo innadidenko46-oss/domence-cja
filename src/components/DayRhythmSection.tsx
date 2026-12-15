@@ -6,55 +6,55 @@ import { Photo } from './Photo.tsx';
 const SCENES = [
   {
     id: 'day',
-    time: 'W ciągu dnia',
+    time: 'W\u00A0ciągu dnia',
     title: 'Jasno, ale bez przegrzewania',
-    description: 'W upalne popołudnie rolety od strony słońca opuszczają się same do połowy. Pokój zostaje jasny, a słońce mniej go nagrzewa.',
-    image: 'photo-1600210492486-724fe5c67fb0',
-    alt: 'Jasny salon z dużymi oknami w ciągu dnia',
-    features: ['Rolety według pory dnia', 'Neutralne światło do pracy i czytania', 'Chłodniejsze pokoje latem'],
+    description: 'W\u00A0upalne popołudnie rolety od strony słońca opuszczają się same do połowy. Pokój zostaje jasny, a\u00A0słońce mniej go nagrzewa.',
+    image: '/images/dom-przekroj-poranek',
+    alt: 'Przekrój domu w\u00A0ciągu dnia z\u00A0podniesionymi roletami i\u00A0jasnym wnętrzem',
+    features: ['Rolety według pory dnia', 'Neutralne światło do pracy i\u00A0czytania', 'Chłodniejsze pokoje latem'],
   },
   {
     id: 'dusk',
-    time: 'O zmierzchu',
-    title: 'Spokojne przejście w wieczór',
-    description: 'Gdy słońce zachodzi, rolety same się zamykają, a światło robi się cieplejsze i łagodniejsze. Lampy przy wejściu zapalają się same.',
-    image: 'photo-1600585154340-be6161a56a0c',
-    alt: 'Dom o zmierzchu ze światłem w oknach i przy wejściu',
-    features: ['Rolety zamykają się o zmierzchu', 'Ciepła barwa światła, która mniej męczy wzrok', 'Światło przy wejściu i w korytarzu'],
+    time: 'O\u00A0zmierzchu',
+    title: 'Spokojne przejście w\u00A0wieczór',
+    description: 'Gdy słońce zachodzi, rolety same się zamykają, a\u00A0światło robi się cieplejsze i\u00A0łagodniejsze. Lampy przy wejściu zapalają się same.',
+    image: '/images/foto/dom-zmierzch',
+    alt: 'Nowoczesny dom o\u00A0zmierzchu z\u00A0ciepłym światłem w\u00A0oknach i\u00A0przy wejściu',
+    features: ['Rolety zamykają się o\u00A0zmierzchu', 'Ciepła barwa światła, która mniej męczy wzrok', 'Światło przy wejściu i\u00A0w\u00A0korytarzu'],
   },
   {
     id: 'night',
-    time: 'W nocy',
+    time: 'W\u00A0nocy',
     title: 'Droga do łazienki bez oślepiania',
-    description: 'Wstajesz w nocy? Czujnik ruchu włącza tylko słabe światło przy podłodze, które po chwili samo gaśnie.',
-    image: 'photo-1617104678098-de229db51175',
-    alt: 'Sypialnia z zapalonymi lampkami przy łóżku',
-    features: ['Słabe światło przy podłodze', 'Gaśnie samo po chwili', 'Działa tylko w godzinach, które ustawisz'],
+    description: 'Wstajesz w\u00A0nocy? Czujnik ruchu włącza tylko słabe światło przy podłodze, które po chwili samo gaśnie.',
+    image: '/images/foto/sypialnia-noc',
+    alt: 'Sypialnia w\u00A0nocy z\u00A0delikatnym, ciepłym światłem przy podłodze prowadzącym do łazienki',
+    features: ['Słabe światło przy podłodze', 'Gaśnie samo po chwili', 'Działa tylko w\u00A0godzinach, które ustawisz'],
   },
 ];
 
 export const DayRhythmSection: React.FC = () => (
-  <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-gray-100 border-t border-gray-200">
+  <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2] border-t border-black/10">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mb-10">
-        <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">Światło, które dopasowuje się do pory dnia</h2>
-        <p className="mt-3 text-base leading-relaxed text-gray-600">Bez klikania w telefon: dom sam wie, która jest godzina.</p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-graphite-950">Światło, które dopasowuje się do pory dnia</h2>
+        <p className="mt-3 text-base leading-relaxed text-gray-700">Bez klikania w{'\u00A0'}telefon: dom sam wie, która jest godzina.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {SCENES.map((scene) => (
-          <article key={scene.id} className="rounded-[2px] border border-gray-200 bg-white overflow-hidden flex flex-col">
-            <div className="h-44 bg-gray-200">
-              <Photo id={scene.image} alt={scene.alt} widths={[400, 700]} sizes="(min-width: 768px) 33vw, 100vw" className="w-full h-full object-cover" />
+          <article key={scene.id} className="rounded-md border border-black/15 bg-white overflow-hidden flex flex-col">
+            <div className="h-44 bg-graphite-900">
+              <Photo id={scene.image} alt={scene.alt} widths={[640, 1280]} sizes="(min-width: 768px) 33vw, 100vw" className="w-full h-full object-cover" />
             </div>
             <div className="p-6 flex flex-col flex-1">
               <p className="text-sm text-amber-800 font-semibold">{scene.time}</p>
-              <h3 className="mt-1 font-display text-lg font-bold text-gray-900 leading-snug">{scene.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-gray-600">{scene.description}</p>
+              <h3 className="mt-1 font-display text-lg font-bold text-graphite-950 leading-snug">{scene.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-gray-700">{scene.description}</p>
               <ul className="mt-4 space-y-2">
                 {scene.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5 text-base text-gray-700">
-                    <Check className="w-4 h-4 text-petrol-700 shrink-0 mt-0.5" aria-hidden="true" />
+                  <li key={feat} className="flex items-start gap-2.5 text-base text-gray-800">
+                    <Check className="w-4 h-4 text-graphite-950 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{feat}</span>
                   </li>
                 ))}

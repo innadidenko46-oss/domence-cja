@@ -12,14 +12,16 @@ import { ROUTES, REDIRECTS, NotFoundPage } from './routes.tsx';
 // Shown for a split second while a page's code loads: the shape of a page header
 function PageSkeleton() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 min-h-[60vh]" role="status" aria-busy="true">
-      <span className="sr-only">Ładowanie strony…</span>
-      <div className="animate-pulse motion-reduce:animate-none space-y-5 max-w-3xl">
-        <div className="h-3 w-40 rounded-[2px] bg-gray-200" />
-        <div className="h-10 w-4/5 rounded-[2px] bg-gray-200" />
-        <div className="h-10 w-3/5 rounded-[2px] bg-gray-200" />
-        <div className="h-4 w-full rounded-[2px] bg-gray-100" />
-        <div className="h-4 w-2/3 rounded-[2px] bg-gray-100" />
+    <div className="bg-white min-h-[60vh]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14" role="status" aria-busy="true">
+        <span className="sr-only">Ładowanie strony…</span>
+        <div className="animate-pulse motion-reduce:animate-none space-y-5 max-w-3xl">
+          <div className="h-3 w-40 rounded-sm bg-gray-200" />
+          <div className="h-10 w-4/5 rounded-sm bg-gray-200" />
+          <div className="h-10 w-3/5 rounded-sm bg-gray-200" />
+          <div className="h-4 w-full rounded-sm bg-gray-100" />
+          <div className="h-4 w-2/3 rounded-sm bg-gray-100" />
+        </div>
       </div>
     </div>
   );
@@ -49,7 +51,7 @@ export function AppShell() {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen font-sans selection:bg-amber-200 selection:text-petrol-950 flex flex-col bg-gray-50 text-gray-900">
+    <div className="min-h-screen font-sans flex flex-col bg-graphite-950 text-graphite-950 selection:bg-lime-400 selection:text-graphite-950">
       <a
         href="#main"
         className="skip-link"
