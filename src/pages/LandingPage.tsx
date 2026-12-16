@@ -19,19 +19,19 @@ export const LandingPage: React.FC<{ slug: string }> = ({ slug }) => {
       <PageHeader badge={page.badge} title={page.title} description={page.description} image={page.image}>
         <Link
           to={enquiry}
-          className="btn-engineering-primary mt-7 focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
+          className="btn-lime mt-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
         >
           <span>{CTA.label}</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
         </Link>
         {/* Search visitors see the first screen only: what's free, and that we work in their area */}
-        <p className="mt-3 text-base text-gray-700">{CTA.note}. Odezwiemy się telefonicznie albo tylko e-mailem.</p>
-        <TrustList className="mt-6 pt-5 border-t border-black/10 max-w-xl" />
+        <p className="mt-3 text-sm sm:text-base text-warm-300">{CTA.note}. Odezwiemy się telefonicznie albo tylko e-mailem.</p>
+        <TrustList variant="dark" className="mt-6 pt-5 border-t border-white/12 max-w-xl" />
       </PageHeader>
 
       {/* What it does for you, in plain words */}
       <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2] border-b border-black/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">{page.benefitsTitle}</h2>
             <p className="mt-4 text-base leading-relaxed text-gray-700 max-w-prose">{page.intro}</p>
@@ -55,7 +55,7 @@ export const LandingPage: React.FC<{ slug: string }> = ({ slug }) => {
 
       {/* Short answers to what people ask before they write */}
       <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2] border-t border-black/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">Krótkie odpowiedzi</h2>
             <Link
@@ -78,7 +78,7 @@ export const LandingPage: React.FC<{ slug: string }> = ({ slug }) => {
       </section>
 
       <section className="py-14 lg:py-16 bg-graphite-950 text-warm-50 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-warm-50">Opowiedz o{'\u00A0'}swoim domu</h2>
             <p className="mt-2 text-base text-warm-200 max-w-xl">
@@ -96,7 +96,7 @@ export const LandingPage: React.FC<{ slug: string }> = ({ slug }) => {
 
       {/* Related pages */}
       <nav aria-label="Zobacz też" className="bg-white border-t border-black/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 py-10 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
           <h2 className="font-display text-base font-bold text-graphite-950 shrink-0">Zobacz też</h2>
           <ul className="flex flex-wrap gap-x-8 gap-y-2">
             {page.related.map((to) => (

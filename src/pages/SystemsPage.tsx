@@ -6,7 +6,7 @@ import { DayRhythmSection } from '../components/DayRhythmSection.tsx';
 import { ChecklistSection } from '../components/ChecklistSection.tsx';
 import { CheckCircle2, ArrowRight, ArrowDown, WifiOff } from 'lucide-react';
 import { CTA } from '../config/site.ts';
-import { DeviceArt } from '../components/DeviceArt.tsx';
+import { Photo } from '../components/Photo.tsx';
 
 const OPTIONS = [
   {
@@ -15,7 +15,8 @@ const OPTIONS = [
     text: 'Gdy budujesz dom od zera, moduły montujemy w\u00A0rozdzielnicy. Łączą się kablem i\u00A0mierzą zużycie prądu.',
     points: ['Pewne połączenie po kablu', 'Moduły same się wyłączają przy przegrzaniu i\u00A0przeciążeniu'],
     query: 'chce=dom&etap=budowa',
-    art: 'switchboard' as const,
+    image: '/images/foto/rozdzielnica-shelly',
+    imageAlt: 'Rozdzielnica elektryczna z\u00A0modułami automatyki domowej na szynie DIN i\u00A0uporządkowanym okablowaniem',
     more: null,
   },
   {
@@ -24,7 +25,8 @@ const OPTIONS = [
     text: 'Masz już pomalowane ściany. Małe moduły chowamy w\u00A0puszkach za włącznikami, a\u00A0czujniki działają na baterie.',
     points: ['Montaż bez kucia, z\u00A0odsysaniem pyłu', 'Zwykłe włączniki działają jak dawniej'],
     query: 'chce=dom&etap=gotowy',
-    art: 'switch' as const,
+    image: '/images/foto/wlacznik-bez-kucia',
+    imageAlt: 'Czarny minimalistyczny włącznik na wykończonej kamiennej ścianie w\u00A0gotowym mieszkaniu bez kucia',
     more: { to: '/automatyka-bez-kucia', label: 'Mieszkanie bez kucia: co da się zrobić' },
   },
 ];
@@ -37,37 +39,43 @@ export const SystemsPage: React.FC = () => (
       description={'Automatyka domowa bez żargonu: co pasuje do nowego domu, a\u00A0co do gotowego mieszkania. Bez kucia, jeśli nie trzeba.'}
       image="/images/foto/salon-wieczor"
       imageAlt={'Salon wieczorem z\u00A0ciepłym światłem, żaluzjami i\u00A0włącznikiem na kamiennej ścianie'}
+      highlights={['Nowy dom i\u00A0gotowe mieszkanie', 'Działa lokalnie bez internetu', 'Bez abonamentu']}
     >
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <a
-          href="#co-potrafi-dom"
-          className="btn-secondary focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
-        >
-          <span>Co potrafi Twój dom</span>
-          <ArrowDown className="w-4 h-4" aria-hidden="true" />
-        </a>
         <Link
           to="/zapytanie?chce=dom"
-          className="btn-engineering-primary focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
+          className="btn-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
         >
           <span>{CTA.short}</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
+        <a
+          href="#co-potrafi-dom"
+          className="btn-on-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
+        >
+          <span>Co potrafi Twój dom</span>
+          <ArrowDown className="w-4 h-4" aria-hidden="true" />
+        </a>
       </div>
     </PageHeader>
 
     {/* The first decision: modules in the switchboard or behind switches */}
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-graphite-950 max-w-3xl">Nowy dom czy gotowe mieszkanie?</h2>
         <p className="mt-2 text-base leading-relaxed max-w-prose text-gray-700">Od tego zależy, jak montujemy. W{'\u00A0'}obu przypadkach działa tak samo dobrze.</p>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
           {OPTIONS.map((opt) => (
-            <div key={opt.title} className="p-6 rounded-md border flex flex-col justify-between bg-white border-black/15">
+            <div key={opt.title} className="group lux-card p-6 rounded-md border flex flex-col justify-between overflow-hidden bg-white border-black/15">
               <div>
-                <div className="-mx-6 -mt-6 mb-6 h-40 bg-[#F7F6F2] border-b border-black/10 flex items-center justify-center rounded-t-md">
-                  <DeviceArt kind={opt.art} className="h-32 w-auto" />
+                <div className="-mx-6 -mt-6 mb-6 aspect-[16/10] bg-gray-200 border-b border-black/10 overflow-hidden">
+                  <Photo
+                    id={opt.image}
+                    alt={opt.imageAlt}
+                    sizes="(min-width: 768px) 46vw, 100vw"
+                    className="lux-photo w-full h-full object-cover"
+                  />
                 </div>
                 <p className="text-sm font-semibold text-amber-800">{opt.label}</p>
                 <h3 className="mt-1 font-display text-xl font-bold text-graphite-950">{opt.title}</h3>
@@ -101,8 +109,8 @@ export const SystemsPage: React.FC = () => (
           ))}
         </div>
 
-        <div className="mt-10 max-w-5xl p-6 rounded-md border border-black/15 bg-white flex items-start gap-4">
-          <span className="w-10 h-10 rounded-md bg-graphite-950 text-lime-400 flex items-center justify-center shrink-0 mt-0.5">
+        <div className="mt-10 p-6 rounded-md border border-black/15 bg-white flex items-start gap-4">
+          <span className="w-10 h-10 rounded-[4px] bg-graphite-950 text-lime-400 flex items-center justify-center shrink-0 mt-0.5">
             <WifiOff className="w-5 h-5" aria-hidden="true" />
           </span>
           <div>
@@ -121,7 +129,7 @@ export const SystemsPage: React.FC = () => (
 
     {/* The page ends on the enquiry; cameras are the second, quieter way on */}
     <section className="py-14 lg:py-16 bg-graphite-950 text-warm-50 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-warm-50">Opowiedz o{'\u00A0'}swoim domu</h2>
           <p className="mt-2 text-base text-warm-200 max-w-xl leading-relaxed">

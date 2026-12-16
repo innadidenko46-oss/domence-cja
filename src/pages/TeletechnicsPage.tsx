@@ -36,22 +36,23 @@ export const TeletechnicsPage: React.FC = () => (
       title={'Kamery i\u00A0wideodomofon z\u00A0nagraniami w\u00A0domu'}
       description={'Kamery z\u00A0kolorowym obrazem w\u00A0nocy i\u00A0wideodomofon, dzięki któremu porozmawiasz z\u00A0kurierem przez telefon. Nagrania zapisuje rejestrator w\u00A0szafce na sprzęt, u\u00A0Ciebie w\u00A0domu, bez abonamentu.'}
       image="/images/foto/wideodomofon-furtka"
-      imageAlt={'Wideodomofon na słupku przy furtce wieczorem, w\u00A0tle oświetlony dom'}
+      imageAlt={'Wideodomofon podtynkowy w\u00A0grafitowym słupku przy furtce, w\u00A0tle nowoczesny dom'}
       imageOnPhones
+      highlights={['Zapis na dysku w\u00A0domu', 'Bez miesięcznego abonamentu', 'Stabilne połączenie po kablu']}
     >
       <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link
+          to="/zapytanie?chce=kamery"
+          className="btn-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
+        >
+          <span>{CTA.short}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
         <a
           href="#jak-to-dziala-razem"
-          className="btn-secondary focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
+          className="btn-on-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
         >
           <span>Jak to działa razem</span>
-          <ArrowDown className="w-4 h-4" aria-hidden="true" />
-        </a>
-        <a
-          href="#nagrania-w-domu"
-          className="btn-secondary focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
-        >
-          <span>Nagrania w{'\u00A0'}domu</span>
           <ArrowDown className="w-4 h-4" aria-hidden="true" />
         </a>
       </div>
@@ -68,7 +69,7 @@ export const TeletechnicsPage: React.FC = () => (
 
     {/* Recordings at home vs. in a cloud */}
     <section id="nagrania-w-domu" className="scroll-mt-20 pt-16 pb-20 lg:pt-24 lg:pb-24 border-t bg-white border-black/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10">
           <div className="lg:col-span-6">
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">Nagrania u{'\u00A0'}Ciebie w{'\u00A0'}domu, nie w{'\u00A0'}obcej chmurze</h2>
@@ -76,7 +77,7 @@ export const TeletechnicsPage: React.FC = () => (
               Wiele kamer na Wi-Fi wysyła obraz na serwery producenta. Montujemy kamery na kablu z{'\u00A0'}rejestratorem w{'\u00A0'}domu, a{'\u00A0'}obraz z{'\u00A0'}furtki widzisz na ekranie przy drzwiach.
             </p>
           </div>
-          <div className="lg:col-span-6 rounded-md overflow-hidden border border-black/10 shadow-lg aspect-[16/10]">
+          <div className="lg:col-span-6 rounded-md overflow-hidden border border-graphite-950/15 shadow-lg aspect-[16/10]">
             <Photo
               id="/images/foto/ekran-w-domu"
               alt={'Ekran wideodomofonu na ścianie w\u00A0przedpokoju, na nim obraz z\u00A0kamery przy furtce'}
@@ -130,7 +131,7 @@ export const TeletechnicsPage: React.FC = () => (
     </section>
 
     <section className="py-14 lg:py-16 bg-graphite-950 text-warm-50 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-warm-50">Zacznij od wejścia i{'\u00A0'}kamer</h2>
           <p className="mt-2 text-base text-warm-200">Światło czy rolety dołożysz później, bez wymiany tego, co już masz.</p>

@@ -37,9 +37,10 @@ const linkClass =
 
 export const Footer: React.FC = () => {
   const { legal } = SITE;
+  const addressLines = legal.address ? legal.address.split(/,\s*(?=\d{2}-\d{3}\b)/) : [];
   const legalLines = [
     legal.companyName,
-    legal.address,
+    ...addressLines,
     legal.nip && `NIP ${legal.nip}`,
     legal.regon && `REGON ${legal.regon}`,
     legal.krs && `KRS ${legal.krs}`,
@@ -50,7 +51,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="border-t border-white/10 pt-16 pb-24 sm:pb-16 text-sm bg-graphite-950 text-warm-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="sm:col-span-2 lg:col-span-3">
             <Link
@@ -61,7 +62,7 @@ export const Footer: React.FC = () => {
               <Logo size="md" variant="light" showSubtitle={true} />
             </Link>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-warm-200">
-              Inteligentny dom, kamery i{'\u00A0'}wideodomofon w{'\u00A0'}Warszawie i{'\u00A0'}okolicach. Wszystko działa w{'\u00A0'}domu, bez abonamentu, a{'\u00A0'}po montażu uczymy domowników obsługi.
+              Inteligentny dom, kamery i{'\u00A0'}wideodomofon w{'\u00A0'}Warszawie i{'\u00A0'}okolicach. Jesteśmy częścią firmy add, działającej na rynku od ponad 20 lat. Wszystko działa u{'\u00A0'}Ciebie w{'\u00A0'}domu, bez abonamentu, a{'\u00A0'}po montażu uczymy domowników obsługi.
             </p>
             <Link
               to="/zapytanie"
@@ -86,8 +87,8 @@ export const Footer: React.FC = () => {
             </div>
           ))}
 
-          <div className="lg:col-span-3 space-y-3">
-            <h2 className="font-display text-sm font-semibold mb-3 text-warm-50">Kontakt</h2>
+          <div className="lg:col-span-3 flex flex-col items-start gap-2.5">
+            <h2 className="font-display text-sm font-semibold mb-0.5 text-warm-50">Kontakt</h2>
             {SITE.phone && (
               <a href={telHref(SITE.phone)} className={`${linkClass} gap-2.5 text-warm-50`}>
                 <Phone className="w-4 h-4 shrink-0 text-lime-400" aria-hidden="true" />
@@ -98,15 +99,16 @@ export const Footer: React.FC = () => {
               <Mail className="w-4 h-4 shrink-0 text-lime-400" aria-hidden="true" />
               <span>{SITE.email}</span>
             </a>
-            <div className="flex items-start gap-2.5">
+            <div className="flex items-start gap-2.5 pt-1">
               <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-lime-400" aria-hidden="true" />
               <span>{SITE.region}</span>
             </div>
             <p className="text-warm-300">Odpowiadamy {RESPONSE_LINE}.</p>
             {legalLines.length > 0 && (
               <address className="not-italic pt-2 leading-relaxed text-warm-300">
+                <span className="block text-xs uppercase tracking-wider text-warm-300/80 mb-0.5">Siedziba</span>
                 {legalLines.map((line) => (
-                  <span key={line as string} className="block">
+                  <span key={line as string} className="block text-warm-200">
                     {line}
                   </span>
                 ))}

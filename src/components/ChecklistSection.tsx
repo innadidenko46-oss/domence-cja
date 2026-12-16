@@ -16,7 +16,7 @@ const QUESTIONS: [question: string, answer: string][] = [
 
 export const ChecklistSection: React.FC = () => (
   <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 border-t bg-white border-black/10">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+    <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
       <div className="lg:col-span-4">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">O{'\u00A0'}co zapytać, zanim wybierzesz wykonawcę</h2>
         <p className="mt-3 text-base leading-relaxed text-gray-700">Sześć pytań, które warto zadać każdej firmie. Obok nasze odpowiedzi.</p>

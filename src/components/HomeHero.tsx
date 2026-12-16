@@ -18,7 +18,7 @@ const FEATURE_ICONS: Record<HouseFeatureId, typeof Sun> = {
   temperatura: Thermometer,
 };
 
-const IMAGE_SIZES = '(min-width: 1440px) 1280px, (min-width: 1024px) 92vw, 100vw';
+const IMAGE_SIZES = '(min-width: 1520px) 1560px, (min-width: 1024px) 100vw, 100vw';
 
 export const HomeHero: React.FC = () => {
   const [activeSceneId, setActiveSceneId] = useState<HomeSceneId>(DEFAULT_HOME_SCENE);
@@ -74,11 +74,11 @@ export const HomeHero: React.FC = () => {
       aria-labelledby="home-hero-heading"
       className="relative bg-graphite-950 text-warm-50 overflow-x-clip border-b border-white/10"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-7 pb-10 sm:pt-9 sm:pb-12 lg:pt-8 lg:pb-14">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 pt-7 pb-10 sm:pt-9 sm:pb-12 lg:pt-5 lg:pb-12">
         {/* Unified architectural composition: left-top copy on quiet graphite, two-story cutaway filling right & bottom */}
         <div className="relative">
           {/* Editorial copy block: stacked above on phones/tablets, nested in the quiet upper-left sky on desktop */}
-          <div className="relative z-20 lg:absolute lg:top-2 xl:top-5 lg:left-0 lg:max-w-[27rem] xl:max-w-[34rem] hero-stagger">
+          <div className="relative z-20 lg:absolute lg:top-2 xl:top-4 lg:left-0 lg:max-w-[24rem] xl:max-w-[34rem] hero-stagger">
             {/* Soft radial backing ensures crisp readability at every intermediate desktop width */}
             <div
               aria-hidden="true"
@@ -109,7 +109,7 @@ export const HomeHero: React.FC = () => {
 
               <a
                 href="#sceny-domu"
-                className="inline-flex items-center justify-center sm:justify-start gap-1.5 min-h-11 px-1 text-sm sm:text-[0.9375rem] tracking-[0.005em] font-medium text-warm-200 hover:text-lime-400 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950 rounded-[2px]"
+                className="link-glide inline-flex items-center justify-center sm:justify-start gap-1.5 min-h-11 px-1 text-sm sm:text-[0.9375rem] tracking-[0.005em] font-medium text-warm-200 hover:text-lime-400 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950 rounded-[2px]"
               >
                 <span>Zobacz, jak działa</span>
                 <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -132,7 +132,7 @@ export const HomeHero: React.FC = () => {
           </div>
 
           {/* Two-story house cutaway filling the right and bottom of the wide frame */}
-          <div className="mt-7 sm:mt-8 lg:mt-0 lg:pt-14 xl:pt-2 lg:ml-auto lg:w-[92%] xl:w-[90%] relative">
+          <div className="hero-media mt-6 sm:mt-7 -mx-4 sm:-mx-6 lg:mx-0 lg:mt-0 lg:pt-16 xl:pt-0 lg:w-[102%] xl:w-[104%] 2xl:w-[108%] lg:-mr-[2%] xl:-mr-[2.5%] 2xl:-mr-[6%] lg:ml-auto relative">
             <figure className="relative w-full aspect-[1376/768] bg-graphite-950 overflow-hidden">
               {/* Subtle CSS fallback gradient so no broken empty box ever appears */}
               <div
@@ -171,7 +171,7 @@ export const HomeHero: React.FC = () => {
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onLoad={() => handleSceneLoaded(scene.id)}
-                    className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ease-out motion-reduce:transition-none ${opacityClass}`}
+                    className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${opacityClass}`}
                   />
                 );
               })}
@@ -208,10 +208,15 @@ export const HomeHero: React.FC = () => {
                       style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
                       className="absolute pointer-events-auto"
                     >
-                      {/* Anchor dot */}
+                      {/* Quiet ambient status halo + crisp anchor dot */}
                       <span
                         aria-hidden="true"
-                        className={`block w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-400 border-2 border-graphite-950 shadow-[0_0_0_3px_rgba(212,250,57,0.22)] transition-transform duration-200 ${
+                        style={{ animationDelay: `${marker.id === 'rolety' ? '1.1s' : marker.id === 'temperatura' ? '2.2s' : '0s'}` }}
+                        className="marker-halo pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 rounded-full bg-lime-400/50"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className={`relative block w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-400 border-2 border-graphite-950 shadow-[0_0_0_3px_rgba(212,250,57,0.22)] transition-transform duration-300 ${
                           isSelected ? 'scale-125' : ''
                         }`}
                       />
@@ -268,7 +273,7 @@ export const HomeHero: React.FC = () => {
             </figure>
 
             {/* Compact interactive feature legend on phones (< md) so nothing crowds the cutaway or truncates */}
-            <div className="md:hidden mt-3 flex flex-col gap-1.5">
+            <div className="md:hidden mt-3 px-4 sm:px-6 flex flex-col gap-1.5">
               {HOUSE_MARKERS.map((marker) => {
                 const Icon = FEATURE_ICONS[marker.id];
                 const isSelected = selectedFeature === marker.id;
@@ -279,7 +284,7 @@ export const HomeHero: React.FC = () => {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleToggleFeature(marker.id)}
-                    className={`min-h-11 px-3.5 py-2.5 rounded-[4px] border text-left transition-colors cursor-pointer flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 ${
+                    className={`min-h-11 px-3.5 py-2.5 rounded-md border text-left transition-colors cursor-pointer flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 ${
                       isSelected
                         ? 'bg-graphite-900 border-lime-400 text-warm-50'
                         : 'bg-graphite-900/80 border-white/12 text-warm-50 hover:border-white/25'
@@ -302,7 +307,7 @@ export const HomeHero: React.FC = () => {
         {/* Scene switcher panel with stable anchor (#sceny-domu) */}
         <div
           id="sceny-domu"
-          className="scroll-mt-24 mt-6 lg:mt-4 flex flex-col items-center text-center"
+          className="scroll-mt-24 mt-6 lg:-mt-4 xl:-mt-8 relative z-20 flex flex-col items-center text-center"
         >
           <p id="sceny-domu-label" className="text-sm sm:text-base font-medium text-warm-200 mb-3">
             Wybierz scenę i{'\u00A0'}zobacz, co zmienia się w{'\u00A0'}domu
@@ -337,7 +342,7 @@ export const HomeHero: React.FC = () => {
           {/* Live textual description of what changed in the active scene or selected marker */}
           <div className="mt-4 max-w-2xl min-h-[3rem] px-2" aria-live="polite">
             {selectedMarker && selectedFeatureState ? (
-              <p className="text-sm sm:text-base leading-relaxed text-warm-200">
+              <p key={`${activeSceneId}-${selectedMarker.id}`} className="animate-fade-up text-sm sm:text-base leading-relaxed text-warm-200">
                 <span className="font-semibold text-lime-400">
                   {selectedMarker.label} ({selectedFeatureState.status}):
                 </span>{' '}
@@ -351,7 +356,7 @@ export const HomeHero: React.FC = () => {
                 </button>
               </p>
             ) : (
-              <p className="text-sm sm:text-base leading-relaxed text-warm-200">
+              <p key={activeSceneId} className="animate-fade-up text-sm sm:text-base leading-relaxed text-warm-200">
                 <span className="font-semibold text-warm-50">Scena {activeScene.label}:</span>{' '}
                 {activeScene.summary}
               </p>

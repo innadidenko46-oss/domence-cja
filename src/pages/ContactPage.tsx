@@ -12,11 +12,12 @@ const HOW_WE_WORK = [
 ];
 
 const cardClass = 'flex items-start gap-4 p-5 rounded-md border bg-white border-black/15';
-const iconClass = 'w-10 h-10 rounded-md bg-graphite-950 text-lime-400 flex items-center justify-center shrink-0';
+const iconClass = 'w-10 h-10 rounded-[4px] bg-graphite-950 text-lime-400 flex items-center justify-center shrink-0';
 
 export const ContactPage: React.FC = () => {
   const { legal } = SITE;
-  const legalLines = [legal.companyName, legal.address, legal.nip && `NIP ${legal.nip}`, legal.regon && `REGON ${legal.regon}`, legal.krs && `KRS ${legal.krs}`].filter(Boolean);
+  const addressLines = legal.address ? legal.address.split(/,\s*(?=\d{2}-\d{3}\b)/) : [];
+  const legalLines = [legal.companyName, ...addressLines, legal.nip && `NIP ${legal.nip}`, legal.regon && `REGON ${legal.regon}`, legal.krs && `KRS ${legal.krs}`].filter(Boolean);
   const [copiedEmail, setCopiedEmail] = useState<boolean | null>(null);
 
   const handleCopyEmail = async () => {
@@ -33,16 +34,36 @@ export const ContactPage: React.FC = () => {
       <PageHeader
         badge="Kontakt"
         title={'Porozmawiaj z\u00A0inżynierem o\u00A0swoim domu'}
-        description={`Budujesz dom, remontujesz albo masz już gotowe mieszkanie w\u00A0Warszawie i\u00A0okolicach? Wybierz krótki formularz zapytania albo napisz bezpośrednio e-mailem. Odpowiadamy ${RESPONSE_LINE}.`}
-        image="/images/foto/dom-zmierzch"
-        imageAlt={'Nowoczesny dom o\u00A0zmierzchu z\u00A0ciepłym światłem w\u00A0oknach i\u00A0przy wejściu'}
-      />
+        description={`Budujesz dom, remontujesz albo masz już gotowe mieszkanie w\u00A0Warszawie i\u00A0okolicach? ${SITE.phone ? 'Wybierz krótki formularz zapytania, zadzwoń albo napisz do nas.' : 'Wybierz krótki formularz zapytania albo napisz do nas.'} Odpowiadamy ${RESPONSE_LINE}.`}
+        image="/images/foto/wejscie-wieczor"
+        imageAlt={'Wejście do nowoczesnego domu z\u00A0dębowym portalem, dyskretną kamerą pod zadaszeniem i\u00A0ciepłym światłem kinkietów'}
+        highlights={['Bezpłatne sprawdzenie domu', 'Warszawa i\u00A0okolice', 'Kontakt prosto z\u00A0inżynierem']}
+      >
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Link
+            to="/zapytanie"
+            className="btn-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
+          >
+            <span>{CTA.short}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+          {SITE.phone && (
+            <a
+              href={telHref(SITE.phone)}
+              className="btn-on-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
+            >
+              <Phone className="w-4 h-4 text-lime-400" aria-hidden="true" />
+              <span>{SITE.phone}</span>
+            </a>
+          )}
+        </div>
+      </PageHeader>
 
       <section className="pt-14 pb-20 lg:pt-20 lg:pb-24 bg-[#F7F6F2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Path 1: Guided enquiry form */}
           <div className="lg:col-span-7">
-            <div className="p-7 sm:p-10 rounded-md border shadow-xl bg-white border-black/15">
+            <div className="p-7 sm:p-10 rounded-md border shadow-md bg-white border-black/15">
               <span className={iconClass}>
                 <ClipboardList className="w-5 h-5" aria-hidden="true" />
               </span>
@@ -75,11 +96,13 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-3.5">
             <div>
               <p className="text-sm font-semibold text-amber-800">Ścieżka 2 — kontakt bezpośredni</p>
-              <h2 className="mt-1 font-display text-xl font-bold text-graphite-950">Napisz bezpośrednio e-mailem</h2>
+              <h2 className="mt-1 font-display text-xl font-bold text-graphite-950">
+                {SITE.phone ? 'Zadzwoń albo napisz' : 'Napisz wiadomość'}
+              </h2>
             </div>
 
             {SITE.phone && (
-              <a href={telHref(SITE.phone)} className={`${cardClass} hover:border-graphite-950 focus-visible:ring-2 focus-visible:ring-graphite-950`}>
+              <a href={telHref(SITE.phone)} className={`${cardClass} lux-card hover:border-graphite-950 focus-visible:ring-2 focus-visible:ring-graphite-950`}>
                 <span className={iconClass}>
                   <Phone className="w-5 h-5" aria-hidden="true" />
                 </span>
@@ -158,9 +181,13 @@ export const ContactPage: React.FC = () => {
                 <span className={iconClass}>
                   <Building2 className="w-5 h-5" aria-hidden="true" />
                 </span>
-                <address className="not-italic text-sm text-gray-700 leading-relaxed">
-                  {legalLines.map((line) => (
-                    <span key={line as string} className="block">
+                <address className="not-italic leading-relaxed">
+                  <span className="block text-sm text-gray-600">Siedziba</span>
+                  {legalLines.map((line, idx) => (
+                    <span
+                      key={line as string}
+                      className={idx === 0 ? 'block text-base font-bold text-graphite-950' : 'block text-sm text-gray-700 mt-0.5'}
+                    >
                       {line}
                     </span>
                   ))}

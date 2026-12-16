@@ -11,7 +11,7 @@ export const ProofSection: React.FC = () => {
 
   return (
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-28 border-t bg-[#F7F6F2] border-black/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950 max-w-3xl">
           {FINISHED_HOMES.length > 0 ? 'Domy, w\u00A0których już pracowaliśmy' : 'Co mówią domownicy'}
         </h2>

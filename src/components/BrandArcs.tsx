@@ -29,7 +29,7 @@ export const BrandArcs: React.FC<{ className?: string }> = ({ className }) => {
           pathLength={1}
           className="arc-draw"
           style={{ animationDelay: `${400 + i * 300}ms` }}
-          stroke="var(--color-petrol-900)"
+          stroke="var(--color-graphite-950)"
           strokeWidth={STROKE}
         />
       ))}

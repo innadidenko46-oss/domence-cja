@@ -16,7 +16,7 @@ export const OfflineDemo: React.FC = () => {
   const [online, setOnline] = useState(true);
 
   return (
-    <div className="rounded-[6px] bg-graphite-950 border border-graphite-900 text-warm-50 p-6 sm:p-8 shadow-xl">
+    <div className="rounded-md bg-graphite-950 border border-white/12 text-warm-50 p-6 sm:p-8 shadow-lg">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="font-display text-lg font-bold text-warm-50">Internet w domu</div>
@@ -28,7 +28,7 @@ export const OfflineDemo: React.FC = () => {
           aria-checked={online}
           aria-label="Internet w domu"
           onClick={() => setOnline((v) => !v)}
-          className="inline-flex items-center gap-3 min-h-11 px-3 rounded-[4px] bg-graphite-900 border border-white/15 hover:border-lime-400/60 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
+          className="inline-flex items-center gap-3 min-h-11 px-3 rounded-md bg-graphite-900 border border-white/15 hover:border-lime-400/60 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
         >
           <span className={`relative w-11 h-6 rounded-full transition-colors ${online ? 'bg-lime-400' : 'bg-white/25'}`}>
             <span
@@ -45,20 +45,20 @@ export const OfflineDemo: React.FC = () => {
         {ROWS.map(({ icon: Icon, label, local }) => {
           const works = local || online;
           return (
-            <li key={label} className={`flex items-center gap-3 py-3 transition-opacity duration-300 ${works ? 'opacity-100' : 'opacity-75'}`}>
-              <Icon className={`w-5 h-5 shrink-0 ${works ? 'text-lime-400' : 'text-warm-300'}`} aria-hidden="true" />
+            <li key={label} className={`flex items-center gap-3 py-3 transition-opacity duration-300 ${works ? 'opacity-100' : 'opacity-65'}`}>
+              <Icon className={`w-5 h-5 shrink-0 transition-colors duration-300 ${works ? 'text-lime-400' : 'text-warm-300'}`} aria-hidden="true" />
               <span className="flex-1 text-base text-warm-50">{label}</span>
-              <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${works ? 'text-lime-400' : 'text-warm-300'}`}>
+              <span className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors duration-300 ${works ? 'text-lime-400' : 'text-warm-300'}`}>
                 {works ? <Check className="w-4 h-4" aria-hidden="true" /> : <Clock className="w-4 h-4" aria-hidden="true" />}
-                {works ? 'Działa' : 'Wróci z internetem'}
+                {works ? 'Działa' : 'Wróci z\u00A0internetem'}
               </span>
             </li>
           );
         })}
       </ul>
 
-      <p className="mt-5 text-base text-warm-200" aria-live="polite">
-        {online ? 'Kliknij przełącznik i wyłącz internet.' : 'Dom działa dalej. Bez internetu tracisz tylko podgląd i sterowanie z daleka.'}
+      <p key={online ? 'on' : 'off'} className="animate-fade-up mt-5 text-base text-warm-200" aria-live="polite">
+        {online ? 'Kliknij przełącznik i\u00A0wyłącz internet.' : 'Dom działa dalej. Bez internetu tracisz tylko podgląd i\u00A0sterowanie z\u00A0daleka.'}
       </p>
     </div>
   );

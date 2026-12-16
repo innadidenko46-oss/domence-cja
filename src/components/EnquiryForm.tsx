@@ -379,8 +379,8 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialInterest, initi
 
   return (
     <section ref={sectionRef} id="zapytanie" aria-label="Formularz zapytania" className="pt-6 pb-16 sm:pt-10 sm:pb-20 lg:pb-24 border-t bg-[#F7F6F2] border-black/10 text-graphite-950">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="rounded-md border p-5 sm:p-10 lg:p-12 shadow-xl bg-white border-black/10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="rounded-md border p-5 sm:p-10 lg:p-12 shadow-md bg-white border-black/15">
           {/* Manual mode notice shown upfront before step 1 so visitors know how delivery works */}
           {!result && !hasFormBackend && (
             <div className="mb-6 flex items-start gap-3 rounded-md border border-graphite-950/15 bg-[#F7F6F2] px-4 py-3.5 text-sm text-gray-800">

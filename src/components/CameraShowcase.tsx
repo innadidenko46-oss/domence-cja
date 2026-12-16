@@ -40,7 +40,7 @@ export const CameraShowcase: React.FC = () => {
 
   return (
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 border-t bg-[#F7F6F2] border-black/10 text-graphite-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl mb-10">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">Co montujemy przy wejściu i{'\u00A0'}wokół domu</h2>
           <p className="mt-3 text-base leading-relaxed text-gray-700">

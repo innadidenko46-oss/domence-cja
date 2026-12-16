@@ -16,7 +16,7 @@ export const FaqPage: React.FC = () => (
     <FaqSection />
 
     <section className="py-14 lg:py-16 bg-graphite-950 text-warm-50 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="max-w-xl">
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-warm-50">Nie ma tu Twojego pytania?</h2>
           <p className="mt-2 text-base leading-relaxed text-warm-200">

@@ -10,21 +10,22 @@ const TRUST = [
   { icon: MapPin, text: 'Warszawa i\u00A0okolice' },
 ];
 
-export const TrustList: React.FC<{ className?: string; variant?: 'default' | 'graphite' }> = ({
+export const TrustList: React.FC<{ className?: string; variant?: 'default' | 'graphite' | 'dark' }> = ({
   className = '',
   variant = 'default',
 }) => {
   const isWide = variant === 'graphite';
+  const isDark = variant === 'dark';
   return (
     <ul
       role="list"
       className={`grid grid-cols-1 sm:grid-cols-2 ${
-        isWide ? 'lg:grid-cols-4 gap-x-6 gap-y-3 text-sm sm:text-base font-medium' : 'gap-x-4 gap-y-3 text-base'
-      } text-graphite-950 ${className}`}
+        isWide ? 'lg:grid-cols-4 gap-x-6 gap-y-3 text-sm sm:text-base font-medium' : 'gap-x-6 gap-y-2.5 text-sm sm:text-[15px]'
+      } ${isDark ? 'text-warm-200' : 'text-graphite-950'} ${className}`}
     >
       {TRUST.map(({ icon: Icon, text }) => (
         <li key={text} className="flex items-center gap-2.5">
-          <Icon className="w-4 h-4 shrink-0 text-graphite-950" aria-hidden="true" />
+          <Icon className={`w-4 h-4 shrink-0 ${isDark ? 'text-lime-400' : 'text-graphite-950'}`} aria-hidden="true" />
           <span>{text}</span>
         </li>
       ))}

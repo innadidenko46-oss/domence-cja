@@ -52,14 +52,14 @@ export const HomePage: React.FC = () => (
 
     {/* Four key assurances immediately anchoring the transition to light informational bands */}
     <div className="bg-white border-b border-graphite-950/15 py-5 sm:py-6">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <TrustList variant="graphite" />
       </div>
     </div>
 
     {/* What we install = the first question of the enquiry */}
     <section id="co-montujemy" className="scroll-mt-20 pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl mb-10">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">Od czego zaczynasz?</h2>
           <p className="mt-3 text-base leading-relaxed text-gray-700">
@@ -68,37 +68,41 @@ export const HomePage: React.FC = () => (
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {INTEREST_OPTIONS.map(({ value, title, sub, icon: Icon, path, more, image, imageAlt }) => (
-            <article
-              key={value}
-              className="flex flex-col rounded-[4px] border border-graphite-950/15 hover:border-graphite-950/40 bg-white overflow-hidden transition-colors"
-            >
-              <div className="h-36 sm:h-44 lg:h-52 bg-graphite-900">
-                <Photo id={image} alt={imageAlt} sizes="(min-width: 768px) 33vw, 100vw" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-6 flex flex-col flex-1">
-                <h3 className="flex items-center gap-2.5 font-display text-xl font-bold text-graphite-950">
-                  <Icon className="w-5 h-5 text-graphite-950 shrink-0" aria-hidden="true" />
-                  {title}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-gray-700 flex-1">{sub}</p>
-                <div className="mt-5 flex flex-col gap-2">
-                  <Link
-                    to={`/zapytanie?chce=${value}`}
-                    className="btn-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
-                  >
-                    {CTA.short}
-                  </Link>
-                  <Link
-                    to={path}
-                    className="inline-flex items-center justify-center gap-1.5 min-h-11 text-sm font-semibold text-graphite-950 hover:text-amber-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite-950 rounded-[2px]"
-                  >
-                    <span>{more}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
+          {INTEREST_OPTIONS.map(({ value, title, sub, icon: Icon, path, more, image, imageAlt }, idx) => (
+            <Reveal key={value} delay={idx * 85} className="flex">
+              <article className="group lux-card flex flex-col w-full rounded-md border border-graphite-950/15 hover:border-graphite-950/45 bg-white overflow-hidden">
+                <div className="h-36 sm:h-44 lg:h-52 bg-graphite-900 overflow-hidden">
+                  <Photo
+                    id={image}
+                    alt={imageAlt}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="lux-photo w-full h-full object-cover"
+                  />
                 </div>
-              </div>
-            </article>
+                <div className="p-6 flex flex-col flex-1">
+                  <h3 className="flex items-center gap-2.5 font-display text-xl font-bold text-graphite-950">
+                    <Icon className="w-5 h-5 text-graphite-950 shrink-0" aria-hidden="true" />
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-gray-700 flex-1">{sub}</p>
+                  <div className="mt-5 flex flex-col gap-2">
+                    <Link
+                      to={`/zapytanie?chce=${value}`}
+                      className="btn-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2"
+                    >
+                      {CTA.short}
+                    </Link>
+                    <Link
+                      to={path}
+                      className="link-glide inline-flex items-center justify-center gap-1.5 min-h-11 text-sm font-semibold text-graphite-950 hover:text-amber-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite-950 rounded-[2px]"
+                    >
+                      <span>{more}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -106,12 +110,12 @@ export const HomePage: React.FC = () => (
 
     {/* The main promise, shown instead of told: switch the internet off */}
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 border-t bg-white border-graphite-950/15">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <Reveal className="order-2 lg:order-1 lg:col-span-6">
           <OfflineDemo />
         </Reveal>
 
-        <div className="order-1 lg:order-2 lg:col-span-6">
+        <Reveal delay={100} className="order-1 lg:order-2 lg:col-span-6">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">
             Czym to się różni od zestawów ze sklepu?
           </h2>
@@ -129,7 +133,7 @@ export const HomePage: React.FC = () => (
               </li>
             ))}
           </ol>
-        </div>
+        </Reveal>
       </div>
     </section>
 
@@ -142,14 +146,13 @@ export const HomePage: React.FC = () => (
 
     {/* What we agree before installation: free home check, written plan & price, single lead engineer contact */}
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 border-t bg-[#F7F6F2] border-black/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl mb-10">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">
             Co ustalimy przed montażem
           </h2>
           <p className="mt-3 text-base leading-relaxed text-gray-700">
-            Jesteśmy nową firmą, dlatego nie publikujemy jeszcze zdjęć z{'\u00A0'}domów klientów. Zamiast obietnic dajemy konkret przed decyzją:
-            bezpłatne sprawdzenie domu na miejscu, plan i{'\u00A0'}cenę na piśmie oraz jednego prowadzącego inżyniera od pierwszej rozmowy do uruchomienia.
+            Jesteśmy częścią firmy add, działającej na rynku od ponad 20 lat. Zanim podejmiesz decyzję, przyjeżdżamy na miejsce i{'\u00A0'}przygotowujemy jasny plan prac z{'\u00A0'}ceną na piśmie.
           </p>
         </div>
 
@@ -197,12 +200,12 @@ export const HomePage: React.FC = () => (
 
     {/* FAQ teaser: the questions people ask first (onHome in content.ts) */}
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 border-t bg-white border-graphite-950/15">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-4">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">Zanim napiszesz</h2>
           <Link
             to="/faq"
-            className="mt-5 inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-graphite-950 underline underline-offset-4 decoration-graphite-950/35 hover:decoration-graphite-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite-950 rounded-[2px]"
+            className="link-glide mt-5 inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-graphite-950 underline underline-offset-4 decoration-graphite-950/35 hover:decoration-graphite-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite-950 rounded-[2px]"
           >
             <span>Wszystkie pytania i odpowiedzi</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -221,8 +224,8 @@ export const HomePage: React.FC = () => (
 
     {/* Closing graphite call to action with lime primary button */}
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-graphite-950 text-warm-50 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[6px] bg-graphite-900 border border-white/12 p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
+        <Reveal className="rounded-md bg-graphite-900 border border-white/12 p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="flex items-start gap-5">
             {SITE.engineer.name && SITE.engineer.photo && (
               <img
@@ -273,7 +276,7 @@ export const HomePage: React.FC = () => (
               </Link>
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   </div>

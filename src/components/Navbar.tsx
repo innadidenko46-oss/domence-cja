@@ -97,7 +97,7 @@ export const Navbar: React.FC = () => {
             : 'bg-graphite-950/94 border-white/10 backdrop-blur-sm'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10 flex items-center justify-between gap-3 w-full">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3 w-full">
           <Link
             to="/"
             aria-current={isHome ? 'page' : undefined}

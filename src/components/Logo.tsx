@@ -1,16 +1,23 @@
-import React, { useId } from 'react';
-import { COLORS, TAGLINE, WORDMARK, WORDMARK_BOX } from '../brand/brand.mjs';
+import React from 'react';
+import { TAGLINE } from '../brand/brand.mjs';
 
 interface LogoProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
-  // 'dark' = petrol letters for light backgrounds, 'light' = white letters for dark bands
+  // 'dark' = dark ink for light backgrounds, 'light' = warm white for dark bands
   variant?: 'light' | 'dark';
   showSubtitle?: boolean;
 }
 
-// Wordmark height in px (includes ascender of "d" and descender of "p"); width follows geometry.
-const HEIGHTS = { sm: 32, md: 38, lg: 46 };
+const LOGO_WIDTH = 1318;
+const LOGO_HEIGHT = 198;
+
+// Rendered heights in px; width follows the 1318x198 artwork aspect ratio.
+const HEIGHT_CLASSES = {
+  sm: 'h-8 sm:h-9 lg:h-[38px]',
+  md: 'h-9 sm:h-10',
+  lg: 'h-11 sm:h-12',
+};
 
 const SUBTITLE_CLASSES = {
   sm: 'text-[11px]',
@@ -18,7 +25,6 @@ const SUBTITLE_CLASSES = {
   lg: 'text-sm',
 };
 
-// Drawn from src/brand/brand.mjs, the same geometry as the files in public/brand.
 export const Logo: React.FC<LogoProps> = ({
   className = '',
   size = 'md',
@@ -26,29 +32,18 @@ export const Logo: React.FC<LogoProps> = ({
   showSubtitle = true,
 }) => {
   const isLight = variant === 'light';
-  const height = HEIGHTS[size];
-  const { x, y, w, h } = WORDMARK_BOX;
-  const { light } = WORDMARK;
-  const maskId = `domence-gap-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const src = isLight ? '/brand/domence-logo-light.svg' : '/brand/domence-logo-dark.svg';
 
   return (
     <div className={`inline-flex flex-col items-start gap-1.5 select-none ${className}`}>
-      <svg
-        role="img"
-        aria-label="domence.pl"
-        viewBox={`${x} ${y} ${w} ${h}`}
-        height={height}
-        width={Math.round((height * w) / h)}
-        className="block shrink-0"
-      >
-        {/* Gap cut into the "o" around the amber status light */}
-        <mask id={maskId} maskUnits="userSpaceOnUse" x={x - 10} y={y - 10} width={w + 20} height={h + 20}>
-          <rect x={x - 10} y={y - 10} width={w + 20} height={h + 20} fill="#fff" />
-          <circle cx={light.cx} cy={light.cy} r={light.gap} fill="#000" />
-        </mask>
-        <path fillRule="nonzero" fill={isLight ? COLORS.white : COLORS.ink} mask={`url(#${maskId})`} d={WORDMARK.d} />
-        <circle cx={light.cx} cy={light.cy} r={light.r} fill={COLORS.amber} />
-      </svg>
+      <img
+        src={src}
+        alt="domence.pl by add"
+        width={LOGO_WIDTH}
+        height={LOGO_HEIGHT}
+        decoding="async"
+        className={`block shrink-0 w-auto max-w-full ${HEIGHT_CLASSES[size]}`}
+      />
 
       {showSubtitle && (
         <span

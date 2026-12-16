@@ -203,18 +203,18 @@ export const TELETECHNIC_SERVICES: TeletechnicService[] = [
   },
   {
     id: 'network',
-    title: 'Kable i szafka na sprzęt',
-    subtitle: 'Pewne połączenie dla kamer, wideodomofonu i automatyki',
+    title: 'Kable i\u00A0szafa rack 19″',
+    subtitle: 'Pewne połączenie dla kamer, wideodomofonu i\u00A0automatyki',
     icon: 'Network',
     description:
-      'Do kamer i wideodomofonu prowadzimy kable, a moduły automatyki łączymy z Twoją domową siecią. Rejestrator i sprzęt stoją w jednej uporządkowanej szafce. Internet zostaje u Twojego operatora.',
+      'Do kamer i\u00A0wideodomofonu prowadzimy kable, a\u00A0moduły automatyki łączymy z\u00A0Twoją domową siecią. Panel krosowy, switch i\u00A0rejestrator stoją w\u00A0jednej uporządkowanej szafie rack 19″. Internet zostaje u\u00A0Twojego operatora.',
     humanExplanation:
-      'Kamery łączymy kablem bezpośrednio z\u00A0rejestratorem zamiast przez domowe Wi-Fi, dzięki czemu połączenie jest stabilne, a\u00A0moduły reagują od razu. Każdy kabel jest opisany, więc łatwo coś później dołożyć.',
+      'Kamery łączymy kablem bezpośrednio z\u00A0rejestratorem zamiast przez domowe Wi-Fi, dzięki czemu połączenie jest stabilne, a\u00A0moduły reagują od razu. Każdy kabel w\u00A0szafie rack jest opisany, więc łatwo coś później dołożyć.',
     equipment: [
-      'Szafka na sprzęt z wentylacją, w której każdy kabel jest opisany',
-      'Osobny kabel do każdej kamery i panelu przy furtce',
-      'Osobna sieć dla kamer i automatyki, oddzielona od domowych komputerów',
-      'Rejestrator nagrań w szafce, w domu',
+      'Szafa rack 19″ z\u00A0panelem krosowym, switchem i\u00A0opisanymi kablami',
+      'Osobny kabel do każdej kamery i\u00A0panelu przy furtce',
+      'Osobna sieć dla kamer i\u00A0automatyki, oddzielona od domowych komputerów',
+      'Rejestrator nagrań w\u00A0szafie rack, u\u00A0Ciebie w\u00A0domu',
     ],
   },
 ];
@@ -259,7 +259,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'ShieldCheck', label: 'Zawór', detail: 'Zakręca wodę od razu' },
       { icon: 'Phone', label: 'Telefon', detail: 'Pokazuje, gdzie jest wyciek' },
     ],
-    image: '/images/foto/lazienka-woda',
+    image: '/images/foto/zawor-wody',
     icon: 'Droplets',
   },
   {
@@ -277,7 +277,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'SlidersHorizontal', label: 'Rolety', detail: 'Podnoszą się stopniowo' },
       { icon: 'Flame', label: 'Łazienka', detail: 'Ciepło, zanim wstaniesz' },
     ],
-    image: '/images/dom-przekroj-poranek',
+    image: '/images/foto/sypialnia-poranek',
     icon: 'Sun',
   },
   {
@@ -294,7 +294,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'KeyRound', label: 'Otwarcie', detail: 'Jedno dotknięcie otwiera furtkę' },
       { icon: 'HardDrive', label: 'Nagranie', detail: 'Zostaje w domu, bez abonamentu' },
     ],
-    image: '/images/foto/wideodomofon-furtka',
+    image: '/images/foto/wejscie-wieczor',
     icon: 'Video',
   },
   {
@@ -315,7 +315,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'SlidersHorizontal', label: 'Rolety', detail: 'Zasłaniają okna do końca' },
       { icon: 'Sun', label: 'Światło', detail: 'Zostaje tylko przy podłodze' },
     ],
-    image: '/images/dom-przekroj-film',
+    image: '/images/foto/salon-film',
     icon: 'Tv',
   },
   {
@@ -349,7 +349,7 @@ export const SCENARIOS: LifeScenario[] = [
       { icon: 'SlidersHorizontal', label: 'Rolety', detail: 'Zamykają się' },
       { icon: 'Lightbulb', label: 'Blaty', detail: 'Delikatne podświetlenie' },
     ],
-    image: '/images/foto/salon-wieczor',
+    image: '/images/foto/jadalnia-kolacja',
     icon: 'Sparkles',
   },
   {
@@ -436,11 +436,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     category: 'dzialanie',
     onHome: true,
-    question: 'Jesteście nową firmą. Co, jeśli kiedyś Was zabraknie?',
+    question: 'Czy w\u00A0przyszłości system może rozbudować albo naprawić inny elektryk?',
     simpleAnswer:
-      'Dom działa dalej jak zwykle: włączniki na ścianach działają normalnie, gdy w\u00A0domu jest prąd, a\u00A0moduły w\u00A0rozdzielnicy mają czytelny opis, więc inny elektryk szybko zobaczy, co jest czym.',
+      'Tak. Choć jesteśmy częścią firmy add, działającej na rynku od ponad 20 lat, nie wiążemy Cię z\u00A0jednym wykonawcą. Włączniki na ścianach działają jak zwykłe, a\u00A0każdy moduł w\u00A0rozdzielnicy ma czytelny opis.',
     technicalDetails:
-      'Montujemy urządzenia popularnych producentów, np. Shelly i Hikvision, dostępne w polskich sklepach. Zna je wielu instalatorów, więc rozbudowę albo wymianę modułu może zrobić także inna firma.',
+      'Korzystamy z\u00A0ogólnodostępnych urządzeń popularnych marek, m.in. Shelly i\u00A0Hikvision — bez zamkniętych systemów na wyłączność. Zna je wielu instalatorów, więc rozbudowę albo wymianę modułu bez problemu wykona także inny elektryk.',
   },
   {
     category: 'remont',

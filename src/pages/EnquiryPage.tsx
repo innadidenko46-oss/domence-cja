@@ -42,8 +42,8 @@ export const EnquiryPage: React.FC = () => {
         <EnquiryForm initialInterest={initialInterest} initialStage={initialStage} />
       ) : (
         <section aria-busy="true" className="pt-6 pb-16 sm:pt-10 border-t bg-[#F7F6F2] border-black/10">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="rounded-md border p-5 sm:p-10 lg:p-12 shadow-xl bg-white border-black/10 min-h-[420px]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div className="rounded-md border p-5 sm:p-10 lg:p-12 shadow-md bg-white border-black/15 min-h-[420px]">
               <p className="text-sm text-gray-700">Ładowanie formularza…</p>
               <noscript>
                 <p className="mt-2 text-sm text-gray-800">
@@ -60,7 +60,7 @@ export const EnquiryPage: React.FC = () => {
       )}
 
       <section className="py-14 bg-white border-t border-black/10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-graphite-950">Co dzieje się po wysłaniu</h2>
           <ol className="mt-6 grid sm:grid-cols-3 gap-6">
             {NEXT_STEPS.map(([title, text], i) => (

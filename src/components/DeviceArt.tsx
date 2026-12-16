@@ -165,10 +165,10 @@ export const DeviceArt: React.FC<{ kind: DeviceKind; tone?: 'light' | 'dark'; cl
     aria-hidden="true"
     fill="none"
     stroke={tone === 'dark' ? '#F7F1E7' : 'var(--color-graphite-950)'}
-    strokeWidth="3"
+    strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
   >
-    {DRAWINGS[kind](tone === 'dark' ? 'rgb(255 255 255 / 0.06)' : '#F7F6F2')}
+    {DRAWINGS[kind](tone === 'dark' ? 'rgb(255 255 255 / 0.06)' : '#FAF8F4')}
   </svg>
 );

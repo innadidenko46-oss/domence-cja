@@ -33,7 +33,7 @@ export const INTEREST_OPTIONS: {
     path: '/teletechnika',
     more: 'Więcej o kamerach i wideodomofonie',
     image: '/images/foto/kamera-elewacja',
-    imageAlt: 'Kamera na elewacji domu wieczorem, obok lampa nad podjazdem',
+    imageAlt: 'Grafitowa kamera na elewacji nowoczesnego domu nad podjazdem',
   },
   {
     value: 'oba',
@@ -43,6 +43,6 @@ export const INTEREST_OPTIONS: {
     path: '/scenariusze',
     more: 'Zobacz przykłady z życia',
     image: '/images/foto/wideodomofon-furtka',
-    imageAlt: 'Wideodomofon przy furtce, a za nią dom z zapalonym światłem w oknach',
+    imageAlt: 'Wideodomofon podtynkowy w\u00A0słupku przy furtce, w\u00A0tle nowoczesny dom',
   },
 ];

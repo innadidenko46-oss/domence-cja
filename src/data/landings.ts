@@ -29,7 +29,7 @@ export const LANDINGS: Record<string, Landing> = {
     badge: "Inteligentny dom w Warszawie",
     title: "Inteligentny dom w Warszawie i okolicach",
     description: "Światło, rolety, ogrzewanie i ochrona przed zalaniem, które działają same, z włączników i z telefonu, także bez internetu. Do nowego domu i do gotowego mieszkania bez kucia ścian.",
-    image: '/images/foto/salon-wieczor',
+    image: '/images/foto/jadalnia-kolacja',
     benefitsTitle: "Co dom robi za Ciebie",
     intro: "Nie musisz znać się na technice. Mówisz, co ma się dziać w domu, a my dobieramy urządzenia i montujemy je tak, żeby działały razem.",
     benefits: [
@@ -62,7 +62,7 @@ export const LANDINGS: Record<string, Landing> = {
     badge: "Wideodomofon i kamery w Warszawie",
     title: "Wideodomofon i kamery w Warszawie i okolicach",
     description: "Widzisz, kto stoi przy furtce, i rozmawiasz z nim z telefonu. Kamery pokazują kolorowy obraz także w nocy, a nagrania zostają na dysku w domu.",
-    image: '/images/foto/wideodomofon-furtka',
+    image: '/images/foto/czytnik-przy-drzwiach',
     benefitsTitle: "Co dostajesz",
     intro: "Dobieramy kamery i wideodomofon do Twojego domu: ile ich potrzeba, gdzie je zamontować i jak poprowadzić kable.",
     benefits: [
@@ -97,7 +97,7 @@ export const LANDINGS: Record<string, Landing> = {
     badge: "Ochrona przed zalaniem",
     title: "Ochrona przed zalaniem: czujnik sam zakręca wodę",
     description: "Gdy czujnik wykryje wodę, zawór od razu ją zakręca, nawet gdy nikogo nie ma w domu. Dostajesz powiadomienie w telefonie.",
-    image: '/images/foto/lazienka-woda',
+    image: '/images/foto/zawor-wody',
     benefitsTitle: "Jak to działa",
     intro: "Zalanie zwykle zaczyna się po cichu: wąż od pralki, zmywarka, kocioł. Czujnik na podłodze wyczuwa wodę wcześniej, niż ją zauważysz.",
     benefits: [
@@ -130,7 +130,7 @@ export const LANDINGS: Record<string, Landing> = {
     badge: "Mieszkanie bez kucia",
     title: "Inteligentne mieszkanie bez kucia ścian",
     description: "Masz gotowe wnętrze i nie chcesz remontu? Małe moduły chowamy za zwykłymi włącznikami, a ściany, płytki i gładzie zostają całe.",
-    image: '/images/foto/salon-wieczor',
+    image: '/images/foto/wlacznik-bez-kucia',
     benefitsTitle: "Co da się zrobić bez kucia",
     intro: "Większość rzeczy montujemy w miejscach, które już są: w puszkach za włącznikami, przy grzejnikach i w skrzynce z bezpiecznikami.",
     benefits: [

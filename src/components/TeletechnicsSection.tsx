@@ -7,9 +7,9 @@ const ICONS: Record<string, typeof Video> = { Camera: Video, KeyRound, Network }
 
 // Illustrative photos of what each card is about (public/images/foto, not our installations)
 const PHOTOS: Record<string, [src: string, alt: string]> = {
-  cctv: ['/images/foto/kamera-elewacja', 'Kamera na elewacji domu wieczorem, obok lampa nad podjazdem'],
-  access: ['/images/foto/czytnik-przy-drzwiach', 'Czytnik twarzy, karty i\u00A0kodu przy drzwiach wejściowych'],
-  network: ['/images/foto/szafka-rejestrator', 'Szafka na ścianie z\u00A0rejestratorem nagrań i\u00A0uporządkowanymi kablami'],
+  cctv: ['/images/foto/kamera-elewacja', 'Grafitowa kamera na elewacji domu z\u00A0widokiem na podjazd'],
+  access: ['/images/foto/czytnik-przy-drzwiach', 'Terminal rozpoznawania twarzy, karty i\u00A0kodu przy drzwiach wejściowych'],
+  network: ['/images/foto/szafka-rejestrator', 'Szafa rack 19″ na ścianie z\u00A0panelem krosowym, switchem, rejestratorem nagrań i\u00A0uporządkowanym okablowaniem'],
 };
 
 // Three equal-height selector cards + one shared detail panel below so opening details never stretches the grid unevenly
@@ -31,13 +31,13 @@ export const TeletechnicsSection: React.FC = () => {
 
   return (
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 border-t bg-white border-black/10 text-graphite-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl mb-10">
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.2] text-graphite-950">
             Kamery, wideodomofon i{'\u00A0'}kable do nich. Wszystko działa u{'\u00A0'}Ciebie w{'\u00A0'}domu.
           </h2>
           <p className="mt-3 text-base leading-relaxed max-w-prose text-gray-700">
-            Zaczynamy od podstaw: dobre kable, metalowa szafka na sprzęt i{'\u00A0'}wideodomofon. Nagrania zostają u{'\u00A0'}Ciebie, bez abonamentu.
+            Zaczynamy od podstaw: dobre kable, szafa rack 19″ na sprzęt i{'\u00A0'}wideodomofon. Nagrania zostają u{'\u00A0'}Ciebie, bez abonamentu.
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export const TeletechnicsSection: React.FC = () => {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveId(service.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
-                className={`p-6 text-left flex flex-col justify-between overflow-hidden cursor-pointer focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2 ${
+                className={`group lux-card p-6 text-left flex flex-col justify-between overflow-hidden cursor-pointer focus-visible:ring-2 focus-visible:ring-graphite-950 focus-visible:ring-offset-2 ${
                   selected ? 'choice-card-active' : 'choice-card'
                 }`}
               >
@@ -67,7 +67,7 @@ export const TeletechnicsSection: React.FC = () => {
                         id={PHOTOS[service.id][0]}
                         alt={PHOTOS[service.id][1]}
                         sizes="(min-width: 1024px) 30vw, 100vw"
-                        className="w-full h-full object-cover"
+                        className="lux-photo w-full h-full object-cover"
                       />
                     </div>
                   )}
@@ -113,7 +113,7 @@ export const TeletechnicsSection: React.FC = () => {
               role="tabpanel"
               aria-labelledby={`tele-tab-${service.id}`}
               hidden={!selected}
-              className="mt-6 animate-fade-in rounded-md border border-black/15 bg-[#F7F6F2] p-6 sm:p-8"
+              className="mt-6 animate-fade-up rounded-md border border-black/15 bg-[#F7F6F2] p-6 sm:p-8"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
                 <div className="lg:col-span-5">

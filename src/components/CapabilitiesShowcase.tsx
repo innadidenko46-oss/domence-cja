@@ -27,7 +27,7 @@ export const CapabilitiesShowcase: React.FC = () => {
 
   return (
     <section id="co-potrafi-dom" className="scroll-mt-20 pt-16 pb-20 lg:pt-24 lg:pb-24 border-t bg-white border-black/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl mb-10">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">Co potrafi Twój dom</h2>
           <p className="mt-3 text-base leading-relaxed text-gray-700">
@@ -94,7 +94,7 @@ export const CapabilitiesShowcase: React.FC = () => {
                 <p className="mt-2 text-base leading-relaxed text-graphite-950">{active.example}</p>
                 <Link
                   to="/scenariusze"
-                  className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-graphite-950 underline underline-offset-4 hover:text-amber-800 focus-visible:ring-2 focus-visible:ring-graphite-950"
+                  className="link-glide mt-4 inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-graphite-950 underline underline-offset-4 hover:text-amber-800 focus-visible:ring-2 focus-visible:ring-graphite-950"
                 >
                   <span>Wszystkie scenariusze</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

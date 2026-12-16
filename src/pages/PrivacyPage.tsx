@@ -35,7 +35,8 @@ export const PrivacyPage: React.FC = () => {
       />
 
       <article className="py-12 lg:py-16 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-base leading-relaxed text-gray-800 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1.5">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="max-w-3xl text-base leading-relaxed text-gray-800 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-1.5">
           <p className="!mt-0 text-sm text-gray-600">Ostatnia zmiana: {UPDATED}</p>
 
           <H2>1. Kto odpowiada za Twoje dane</H2>
@@ -164,6 +165,7 @@ export const PrivacyPage: React.FC = () => {
             </li>
             <li>Reklamacje dotyczące działania formularza wyślij na {SITE.email}. Odpowiemy w ciągu 14 dni.</li>
           </ul>
+          </div>
         </div>
       </article>
     </div>

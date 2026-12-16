@@ -17,15 +17,26 @@ export const ScenariosPage: React.FC = () => (
       badge="Scenariusze"
       title="Dom, który robi część rzeczy za Ciebie"
       description={'Światło, rolety i\u00A0ogrzewanie działają same. Sterujesz zwykłym włącznikiem albo telefonem. Gdy pęknie wężyk, zawór sam zakręca wodę.'}
-      image="/images/foto/dom-zmierzch"
-      imageAlt={'Nowoczesny dom o\u00A0zmierzchu z\u00A0ciepłym światłem w\u00A0oknach i\u00A0przy wejściu'}
-    />
+      image="/images/foto/dach-fotowoltaika"
+      imageAlt={'Nowoczesny dom jednorodzinny z\u00A0czarnymi panelami fotowoltaicznymi na dachu i\u00A0dużymi przeszkleniami'}
+      highlights={['8 codziennych scen', 'Działają lokalnie bez internetu', 'Konfigurujemy pod Twój dom']}
+    >
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link
+          to="/zapytanie"
+          className="btn-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite-950"
+        >
+          <span>{CTA.short}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </PageHeader>
 
     <ScenariosSection />
 
     {/* What happens when something stops working */}
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 border-t bg-[#F7F6F2] border-black/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
         <h2 className="lg:col-span-4 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">Co, jeśli coś przestanie działać?</h2>
         <dl className="lg:col-span-8 grid sm:grid-cols-3 gap-x-8 gap-y-8">
           {IF_SOMETHING_STOPS.map(([title, text]) => (
@@ -39,7 +50,7 @@ export const ScenariosPage: React.FC = () => (
     </section>
 
     <section className="py-14 lg:py-16 bg-graphite-950 text-warm-50 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-warm-50">Które z{'\u00A0'}tych rzeczy chcesz u{'\u00A0'}siebie?</h2>
           <p className="mt-2 text-base text-warm-200 max-w-xl">

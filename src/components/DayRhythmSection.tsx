@@ -9,8 +9,8 @@ const SCENES = [
     time: 'W\u00A0ciągu dnia',
     title: 'Jasno, ale bez przegrzewania',
     description: 'W\u00A0upalne popołudnie rolety od strony słońca opuszczają się same do połowy. Pokój zostaje jasny, a\u00A0słońce mniej go nagrzewa.',
-    image: '/images/dom-przekroj-poranek',
-    alt: 'Przekrój domu w\u00A0ciągu dnia z\u00A0podniesionymi roletami i\u00A0jasnym wnętrzem',
+    image: '/images/foto/sypialnia-poranek',
+    alt: 'Sypialnia rano z\u00A0częściowo podniesionymi żaluzjami zewnętrznymi i\u00A0naturalnym światłem dziennym',
     features: ['Rolety według pory dnia', 'Neutralne światło do pracy i\u00A0czytania', 'Chłodniejsze pokoje latem'],
   },
   {
@@ -27,15 +27,15 @@ const SCENES = [
     time: 'W\u00A0nocy',
     title: 'Droga do łazienki bez oślepiania',
     description: 'Wstajesz w\u00A0nocy? Czujnik ruchu włącza tylko słabe światło przy podłodze, które po chwili samo gaśnie.',
-    image: '/images/foto/sypialnia-noc',
-    alt: 'Sypialnia w\u00A0nocy z\u00A0delikatnym, ciepłym światłem przy podłodze prowadzącym do łazienki',
+    image: '/images/foto/lazienka-woda',
+    alt: 'Kamienna łazienka z\u00A0delikatnym ciepłym podświetleniem lustra w\u00A0nocy',
     features: ['Słabe światło przy podłodze', 'Gaśnie samo po chwili', 'Działa tylko w\u00A0godzinach, które ustawisz'],
   },
 ];
 
 export const DayRhythmSection: React.FC = () => (
   <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2] border-t border-black/10">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
       <div className="max-w-3xl mb-10">
         <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-graphite-950">Światło, które dopasowuje się do pory dnia</h2>
         <p className="mt-3 text-base leading-relaxed text-gray-700">Bez klikania w{'\u00A0'}telefon: dom sam wie, która jest godzina.</p>

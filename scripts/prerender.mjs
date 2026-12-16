@@ -89,7 +89,12 @@ const business = () => {
   if (site.phone) data.telephone = site.phone;
   if (legal.companyName) data.legalName = legal.companyName;
   if (legal.nip) data.vatID = `PL${legal.nip.replace(/\D/g, '')}`;
-  if (legal.address) data.address = { '@type': 'PostalAddress', streetAddress: legal.address, addressCountry: 'PL' };
+  if (legal.address) {
+    const match = legal.address.match(/^(.*?),\s*(\d{2}-\d{3})\s+(.+)$/);
+    data.address = match
+      ? { '@type': 'PostalAddress', streetAddress: match[1], postalCode: match[2], addressLocality: match[3], addressCountry: 'PL' }
+      : { '@type': 'PostalAddress', streetAddress: legal.address, addressCountry: 'PL' };
+  }
   if (site.engineer?.name) data.employee = { '@type': 'Person', name: site.engineer.name, jobTitle: site.engineer.role };
   return data;
 };

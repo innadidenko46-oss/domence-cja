@@ -43,12 +43,13 @@ export const StartPage: React.FC = () => (
       title={'Od czego zacząć w\u00A0Twoim domu'}
       description={'Inteligentny dom, kamery z\u00A0wideodomofonem albo jedno i\u00A0drugie. Wybierz, co Cię interesuje, a\u00A0zapytanie otworzy się z\u00A0tą odpowiedzią.'}
       image="/images/foto/brama-podjazd"
-      imageAlt={'Nowoczesny dom i\u00A0podjazd z\u00A0otwieraną bramą w\u00A0ciepłym wieczornym oświetleniu'}
+      imageAlt={'Nowoczesny dom i\u00A0podjazd z\u00A0otwieraną bramą'}
+      highlights={['Bezpłatne sprawdzenie domu', 'Plan i\u00A0cena na piśmie', 'Jeden prowadzący inżynier']}
     />
 
     {/* Three interests as ruled rows: what it is, what we usually do, the next step */}
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-white border-b border-black/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950 max-w-3xl">Co Cię interesuje?</h2>
 
         <ol className="mt-10 border-t border-black/15">
@@ -102,7 +103,7 @@ export const StartPage: React.FC = () => (
 
     {/* Honest answer to "how much": what the price depends on, without numbers */}
     <section className="pt-16 pb-20 lg:pt-24 lg:pb-24 bg-[#F7F6F2] border-b border-black/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-4">
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-graphite-950">Od czego zależy cena</h2>
           <p className="mt-4 text-base leading-relaxed text-gray-700 max-w-prose">
@@ -128,7 +129,7 @@ export const StartPage: React.FC = () => (
     <ProcessSection />
 
     <section className="py-14 lg:py-16 bg-graphite-950 text-warm-50 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-warm-50">Nie wiesz, co wybrać?</h2>
           <p className="mt-2 text-base text-warm-200 max-w-xl">W{'\u00A0'}zapytaniu zaznaczymy „Jedno i{'\u00A0'}drugie”, a{'\u00A0'}inżynier podpowie, od czego zacząć w{'\u00A0'}Twoim domu.</p>

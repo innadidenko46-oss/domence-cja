@@ -46,7 +46,7 @@ export const FaqSection: React.FC = () => {
 
   return (
     <section className="pt-12 pb-20 lg:pt-16 lg:pb-24 bg-[#F7F6F2] text-graphite-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         {/* Search and filters stay in view while reading */}
         <div className="lg:col-span-4 lg:sticky lg:top-28">
           <label htmlFor="faq-search" className="block mb-2 text-sm font-semibold text-graphite-950">
@@ -156,15 +156,19 @@ export const FaqSection: React.FC = () => {
                           }`}
                           aria-hidden="true"
                         >
-                          <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-4 h-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? 'rotate-180' : ''}`} />
                         </span>
                       </button>
                     </h2>
-                    <div id={`faq-panel-${index}`} hidden={!open} className="animate-fade-in pb-7 grid gap-4 max-w-[38rem]">
-                      <p className="text-base leading-relaxed text-gray-800">{item.simpleAnswer}</p>
-                      <div className="p-4 rounded-md bg-[#F7F6F2] border border-black/10">
-                        <p className="text-sm font-semibold text-graphite-950 mb-1">Więcej szczegółów</p>
-                        <p className="text-sm leading-relaxed text-gray-700">{item.technicalDetails}</p>
+                    <div id={`faq-panel-${index}`} data-open={open} aria-hidden={!open} className="accordion-panel">
+                      <div className="max-w-[38rem]">
+                        <div className="pb-7 grid gap-4">
+                          <p className="text-base leading-relaxed text-gray-800">{item.simpleAnswer}</p>
+                          <div className="p-4 rounded-md bg-[#F7F6F2] border border-black/10">
+                            <p className="text-sm font-semibold text-graphite-950 mb-1">Więcej szczegółów</p>
+                            <p className="text-sm leading-relaxed text-gray-700">{item.technicalDetails}</p>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </li>

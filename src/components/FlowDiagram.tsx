@@ -18,7 +18,7 @@ export const FlowDiagram: React.FC<{ id?: string; title: string; intro?: string;
   note,
 }) => (
   <section id={id} className="scroll-mt-20 pt-16 pb-20 lg:pt-24 lg:pb-24 bg-graphite-950 text-warm-50 border-t border-white/10 overflow-hidden">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
       <div className="max-w-3xl">
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-warm-50">{title}</h2>
         {intro && <p className="mt-3 text-base sm:text-lg leading-relaxed text-warm-200">{intro}</p>}
